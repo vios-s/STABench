@@ -1,0 +1,10 @@
+numpy>=1.26
+requests>=2.31
+Pillow>=10.0
+vllm==0.25.1
+torch>=2.11
+transformers==5.13.1
+peft==0.22.0
+safetensors
+huggingface_hub
+flash-linear-attention==0.6.0

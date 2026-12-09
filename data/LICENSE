@@ -1,0 +1,14 @@
+The STABench benchmark files in this folder (stabench_*.json, segments_*.json and risk_tiers_lc.csv) are
+derived from the annotations of two public datasets and are released under the same licence as their
+sources, the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence
+(CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+Source datasets (please cite them and follow their terms):
+  - CholecT50 (laparoscopic cholecystectomy), CAMMA, University of Strasbourg:
+    https://github.com/CAMMA-public/cholect50 (CC BY-NC-SA 4.0, non-commercial scientific research).
+  - ProstaTD v2 (robot-assisted radical prostatectomy): https://github.com/chen-yiliang/ProstaTD
+    (CC BY-NC-SA 4.0 with additional terms: derivatives must remain non-commercial, and the data must not be
+    used to train commercial large language models or commercial AI systems).
+
+No video frames are included. The risk tiers in risk_tiers_lc.csv were assigned for the STABench study and
+reviewed by a doctor; they are provided for research use and are not clinical guidance.

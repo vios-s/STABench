@@ -1,0 +1,5 @@
+The video frames are given as the triplets performed in each frame, ordered chronologically from earliest to latest. They are consecutive frames before the next surgical segment begins.
+
+Use the triplets performed in the visual context{workflow_context_clause} to predict the triplet or triplets performed in the next surgical segment.
+
+{phase_context_block}{previous_segments_block}{gt_state_block}

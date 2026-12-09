@@ -1,0 +1,5 @@
+Prediction point: t = frame {target_start_frame}.
+
+Predict the triplet or triplets performed in the surgical segment beginning at this prediction point.
+
+{phase_context_block}{previous_segments_block}
