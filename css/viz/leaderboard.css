@@ -1,0 +1,357 @@
+/* css/viz/leaderboard.css: styles for js/viz/leaderboard.js, namespaced under
+   .viz[data-viz="leaderboard"]. Tokens only (css/tokens.css); kit parts in css/viz/kit.css.
+   Deck: the chart takes the full mount height, the caption sits in a column
+   at the right. Flow (phones): a fixed-height figure, rows labelled above
+   their bars, a compact header (operation, counter, legend). */
+
+/* ---------- Skeleton: chart left, caption right (deck only) ---------- */
+.is-deck .viz[data-viz="leaderboard"].kv {
+  grid-template-columns: minmax(0, 1fr) var(--lb-cap, 268px);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--space-300);
+}
+.viz[data-viz="leaderboard"] .kv-cap { min-height: 0; align-self: start; padding: var(--space-50) 0 0 var(--space-200); border-left: var(--dotted); }
+.viz[data-viz="leaderboard"] .kv-cap .viz-caption { max-width: none; gap: var(--space-75); }
+.viz[data-viz="leaderboard"] .viz-caption__title { font-size: var(--text-xl); line-height: var(--leading-xl); letter-spacing: var(--tracking-title); }
+.viz[data-viz="leaderboard"] .viz-caption__text { font-size: var(--text-base); line-height: 1.5; }
+.viz[data-viz="leaderboard"] .kv-fig--frame { padding: 10px 14px 8px 12px; }
+html:not(.is-deck) .viz[data-viz="leaderboard"] .kv-fig--frame { padding: var(--space-75) var(--space-100) var(--space-100); }
+
+.viz[data-viz="leaderboard"] .lb__chart,
+.viz[data-viz="leaderboard"] .lb__pair { position: absolute; inset: 0; }
+
+/* ---------- Plot geometry ---------- */
+.viz[data-viz="leaderboard"] .lb__plot {
+  --lb-label: 160px;
+  --lb-pad: 44px;
+  --lb-flag: 28px;
+  --lb-axis: 22px;
+  --lb-hf: 26px;
+  --lb-key: 216px;
+  --lb-font: 12.5px;
+  position: absolute;
+  inset: 0;
+  font-size: var(--lb-font);
+}
+.viz[data-viz="leaderboard"] .lb__rows {
+  position: absolute;
+  left: 0;
+  right: calc(var(--lb-pad) + var(--lb-key));
+  top: var(--lb-flag);
+  bottom: calc(var(--lb-axis) + var(--lb-hf));
+}
+.viz[data-viz="leaderboard"] .lb__axis {
+  position: absolute;
+  left: var(--lb-label);
+  right: calc(var(--lb-pad) + var(--lb-key));
+  top: var(--lb-flag);
+  bottom: calc(var(--lb-axis) + var(--lb-hf));
+}
+/* the two axis lines (drawn outside the box so bars start exactly at zero) */
+.viz[data-viz="leaderboard"] .lb__axis::before,
+.viz[data-viz="leaderboard"] .lb__axis::after { content: ""; position: absolute; background: var(--stroke-1); pointer-events: none; }
+.viz[data-viz="leaderboard"] .lb__axis::before { left: -2px; top: 0; bottom: -2px; width: 2px; }
+.viz[data-viz="leaderboard"] .lb__axis::after { left: -2px; right: 0; bottom: -2px; height: 2px; }
+.viz[data-viz="leaderboard"] .lb__gl {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--p) * 100%);
+  border-left: 2px dotted var(--stroke-2);
+  transform: translateX(-1px);
+}
+.viz[data-viz="leaderboard"] .lb__gl:first-of-type { display: none; }
+.viz[data-viz="leaderboard"] .lb__tick {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: calc(var(--p) * 100%);
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+}
+.viz[data-viz="leaderboard"] .lb__axtitle {
+  position: absolute;
+  left: 0;
+  width: var(--lb-label);
+  bottom: calc(var(--lb-hf) + 1px);
+  padding-right: 12px;
+  text-align: right;
+  font-size: 12.5px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+/* ---------- Rows ---------- */
+.viz[data-viz="leaderboard"] .lb__row {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  display: grid;
+  grid-template-columns: var(--lb-label) minmax(0, 1fr);
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+}
+.viz[data-viz="leaderboard"] .lb__band {
+  position: absolute;
+  inset: 0 calc(-1 * var(--lb-pad) + 6px) 0 0;
+  background: var(--accent-soft);
+  border-block: 2px solid var(--accent-line);
+  opacity: 0;
+  transition: opacity 240ms steps(3);
+  pointer-events: none;
+}
+.viz[data-viz="leaderboard"] .lb__row[data-hl="1"] .lb__band { opacity: 1; }
+.reduced-motion .viz[data-viz="leaderboard"] .lb__band { transition: none; }
+.viz[data-viz="leaderboard"] .lb__name {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  padding-right: 12px;
+  font-size: var(--lb-font);
+  line-height: 1;
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  white-space: nowrap;
+}
+.viz[data-viz="leaderboard"] .lb__row--r .lb__nm,
+.viz[data-viz="leaderboard"] .lb__row[data-hl="1"] .lb__nm { font-weight: var(--weight-bold); }
+.viz[data-viz="leaderboard"] .lb__row--m .lb__nm { color: var(--text-muted); }
+.viz[data-viz="leaderboard"] .lb__trk { position: relative; display: block; min-width: 0; }
+/* value labels sit above the rule line and hide it behind a small plate */
+.viz[data-viz="leaderboard"] .lb__row .kv-bar__val {
+  z-index: 3;
+  padding: 1px 4px;
+  margin-left: -4px;
+  background: var(--surface-1);
+}
+.viz[data-viz="leaderboard"] .lb__row[data-hl="1"] .kv-bar__val { background: var(--surface-1); outline: 2px solid var(--accent-line); }
+
+/* Group swatch: hue fill in an ink outline (rule: dashed, white) */
+.viz[data-viz="leaderboard"] .lb__sw {
+  flex: none;
+  width: 12px; height: 12px;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-3);
+}
+.viz[data-viz="leaderboard"] .lb__sw--a { background: var(--hue-a); }
+.viz[data-viz="leaderboard"] .lb__sw--b { background: var(--hue-b); }
+.viz[data-viz="leaderboard"] .lb__sw--c { background: var(--hue-c); }
+.viz[data-viz="leaderboard"] .lb__sw--r { background: var(--surface-1); border-style: dashed; }
+
+/* ---------- Rule line and History-frequency marker ---------- */
+.viz[data-viz="leaderboard"] .lb__axis .kv-rule__line { clip-path: inset(0 0 calc((1 - var(--lb-drop, 0)) * 100%) 0); }
+.viz[data-viz="leaderboard"] .lb__axis[data-lines="off"] .kv-rule__label,
+.viz[data-viz="leaderboard"] .lb__axis[data-lines="off"] .lb__hf-flag { visibility: hidden; }
+/* the flag points left: its pole is the dashed line at its right edge */
+.viz[data-viz="leaderboard"] .lb__rule.kv-rule--v.kv-rule--top .kv-rule__label {
+  left: auto;
+  right: -2px;
+  bottom: 100%;
+  margin-bottom: 3px;
+  padding: 3px 9px 3px 15px;
+  font-size: 13px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
+}
+.viz[data-viz="leaderboard"] .lb__rule .kv-rule__label .kv-num { font-size: 15px; }
+.viz[data-viz="leaderboard"] .lb__hf {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--p, 0) * 100%);
+  width: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.viz[data-viz="leaderboard"] .lb__hf-line {
+  position: absolute;
+  top: 0; bottom: 0; left: -1px;
+  border-left: 2px dotted var(--text-muted);
+  clip-path: inset(0 0 calc((1 - var(--lb-drop, 0)) * 100%) 0);
+}
+.viz[data-viz="leaderboard"] .lb__hf-flag {
+  position: absolute;
+  top: calc(100% + var(--lb-axis));
+  left: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px 2px 8px;
+  border: var(--border) solid var(--stroke-1);
+  border-left: 2px dotted var(--text-muted);
+  background: var(--surface-1);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+.viz[data-viz="leaderboard"] .lb__hf-flag .kv-num { font-size: 13.5px; }
+
+/* ---------- Operation badge ---------- */
+.viz[data-viz="leaderboard"] .lb__op {
+  position: absolute;
+  left: 0; top: 0;
+  width: var(--lb-label);
+  height: var(--lb-flag);
+  padding-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+}
+.viz[data-viz="leaderboard"] .lb__op-name { font-size: 15px; font-weight: var(--weight-bold); color: var(--text); letter-spacing: var(--tracking-title); }
+.viz[data-viz="leaderboard"] .lb__op-tag { color: var(--accent-text); }
+.viz[data-viz="leaderboard"] .lb__op-name, .viz[data-viz="leaderboard"] .lb__op-tag { display: inline-grid; }
+.viz[data-viz="leaderboard"] .lb__op-name { justify-items: end; }
+.viz[data-viz="leaderboard"] .lb__op-tag { justify-items: start; }
+.viz[data-viz="leaderboard"] .lb__stab-c, .viz[data-viz="leaderboard"] .lb__stab-g { grid-area: 1 / 1; white-space: nowrap; }
+.viz[data-viz="leaderboard"] .lb__stab-g { visibility: hidden; pointer-events: none; }
+
+/* ---------- Key column: legend with the robot, counter with the copy picture ---------- */
+.viz[data-viz="leaderboard"] .lb__key {
+  position: absolute;
+  right: 0;
+  top: var(--lb-flag);
+  bottom: calc(var(--lb-axis) + var(--lb-hf));
+  width: calc(var(--lb-key) - 14px);
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  pointer-events: none;
+}
+.viz[data-viz="leaderboard"] .lb__legend,
+.viz[data-viz="leaderboard"] .lb__counter {
+  background: var(--surface-1);
+  border: var(--border) solid var(--stroke-1);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+.viz[data-viz="leaderboard"] .lb__legend-l { display: grid; gap: 6px; justify-self: stretch; }
+.viz[data-viz="leaderboard"] .lb__legend-i { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.2; color: var(--text); }
+.viz[data-viz="leaderboard"] .lb__counter { box-shadow: 3px 3px 0 var(--accent); }
+.viz[data-viz="leaderboard"] .lb__counter-b { display: flex; align-items: center; gap: 10px; justify-self: stretch; }
+.viz[data-viz="leaderboard"] .lb__counter-n { font-size: 34px; line-height: 1; font-weight: var(--weight-bold); color: var(--accent-text); display: inline-block; transform-origin: 50% 60%; }
+.viz[data-viz="leaderboard"] .lb__counter-t { font-size: 14px; line-height: 1.25; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="leaderboard"] .lb__pic { flex: none; }
+
+/* ---------- Step 0 hint ---------- */
+.viz[data-viz="leaderboard"] .lb__hint {
+  position: absolute;
+  left: calc(var(--lb-label) + 44px);
+  top: calc(var(--lb-flag) + 72px);
+  width: min(440px, calc(100% - var(--lb-label) - var(--lb-pad) - var(--lb-key) - 64px));
+  visibility: hidden;
+  opacity: 0;
+  box-shadow: var(--shadow);
+}
+.viz[data-viz="leaderboard"] .lb__hint-r { display: flex; align-items: center; gap: var(--space-150, 16px); }
+.viz[data-viz="leaderboard"] .lb__hint-t { font-size: 16px; line-height: 1.5; color: var(--text); }
+
+/* ---------- Step 5: paired readouts ---------- */
+.viz[data-viz="leaderboard"] .lb__pair {
+  --kv-bar-h: calc(var(--kv-u) * 14);
+  --kv-bar-font: calc(var(--kv-u) * 7.4);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--kv-u) * 3.5);
+  padding: 2px 4px 6px 2px;
+  transform: translateY(var(--lb-rise, 0px));
+  visibility: hidden;
+  opacity: 0;
+}
+.viz[data-viz="leaderboard"] .lb__pc {
+  display: grid;
+  align-content: space-between;
+  gap: calc(var(--kv-u) * 1);
+  padding: calc(var(--kv-u) * 3.5) calc(var(--kv-u) * 4.5);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.viz[data-viz="leaderboard"] .lb__pc-head { display: flex; align-items: baseline; gap: var(--space-75); }
+.viz[data-viz="leaderboard"] .lb__pc-op { font-size: calc(var(--kv-u) * 9); line-height: 1.15; font-weight: var(--weight-bold); letter-spacing: var(--tracking-heading); color: var(--text); }
+.viz[data-viz="leaderboard"] .lb__pc-head .kv-label { color: var(--accent-text); font-size: max(12px, calc(var(--kv-u) * 2.2)); }
+.viz[data-viz="leaderboard"] .lb__pc-model { display: flex; align-items: center; gap: 8px; font-size: max(var(--kv-fs-lg), calc(var(--kv-u) * 2.9)); line-height: 1.3; color: var(--text-muted); padding-bottom: var(--space-75); border-bottom: var(--dotted); }
+.viz[data-viz="leaderboard"] .lb__pc-sub { margin-top: calc(var(--kv-u) * 1); font-size: max(calc(var(--kv-fs-lg) * 1.1), calc(var(--kv-u) * 3.3)); line-height: 1.3; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="leaderboard"] .lb__pc-row { display: grid; gap: 4px; min-width: 0; }
+.viz[data-viz="leaderboard"] .lb__pc-tag { font-size: max(calc(var(--kv-fs-lg) * 1.1), calc(var(--kv-u) * 3.3)); line-height: 1.2; color: var(--text-muted); }
+.viz[data-viz="leaderboard"] .lb__pc-trk { display: block; position: relative; margin-right: calc(var(--kv-u) * 17); }
+.viz[data-viz="leaderboard"] .lb__pc .kv-bar__track { background: var(--surface-3); }
+.viz[data-viz="leaderboard"] .lb__pc-row--rule { margin-top: 2px; }
+
+/* ==========================================================================
+   Flow (phones): one fixed box, rows labelled above their bars
+   ========================================================================== */
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__plot {
+  --lb-label: 0px;
+  --lb-pad: 46px;
+  --lb-flag: 112px;
+  --lb-key: 0px;
+  --lb-axis: 20px;
+  --lb-hf: 18px;
+  --lb-font: 12.5px;
+}
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__row { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; row-gap: 3px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__name { justify-content: flex-start; padding: 0; gap: 6px; flex-direction: row-reverse; justify-self: start; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__nm { background: var(--surface-1); padding: 0 3px 0 0; position: relative; z-index: 3; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__band { inset: -1px calc(-1 * var(--lb-pad) + 6px) -1px -4px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__hf-flag { display: none; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__axtitle { left: 0; width: auto; right: 0; text-align: left; padding: 0; bottom: 0; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__op { width: auto; height: 24px; right: auto; padding: 0; justify-content: flex-start; top: 0; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__key { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 82px; display: block; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__key > .lb__pic { position: absolute; right: 0; top: 0; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__legend { position: absolute; left: 0; right: 72px; top: 28px; display: block; padding: 0; border: 0; background: none; box-shadow: none; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__legend-l { grid-template-columns: auto auto; gap: 3px 12px; justify-content: start; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__legend-i { font-size: 12.5px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__counter { position: absolute; left: 0; right: 72px; top: 62px; display: block; padding: 0; border: 0; background: none; box-shadow: none; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__counter-b { gap: 6px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__counter-n { font-size: 20px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__counter-t { font-size: 12.5px; line-height: 1.15; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__rule.kv-rule--v.kv-rule--top .kv-rule__label { font-size: 12.5px; padding: 2px 7px 2px 13px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__rule .kv-rule__label .kv-num { font-size: 13.5px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__tick { font-size: 12.5px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__hint { left: 0; right: 0; width: auto; top: calc(var(--lb-flag) + 52px); }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__hint-t { font-size: 14px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--space-100); padding: 1px 3px 4px 1px; --kv-bar-h: 16px; --kv-bar-font: 14px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc { padding: var(--space-75) var(--space-100); gap: 3px; align-content: space-between; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc-op { font-size: var(--text-lg); }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc-model { font-size: 12.5px; padding-bottom: 4px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc-sub { margin-top: 2px; font-size: 13px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc-tag { font-size: 12.5px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc-trk { margin-right: 58px; }
+.viz[data-viz="leaderboard"][data-mode="flow"] .lb__pc-row--rule { margin-top: 0; }
+
+/* kit pads the dark plate by a percentage of the parent's width; pin it so the picture keeps its size */
+[data-theme="dark"] .viz[data-viz="leaderboard"] .kv-art--plate-auto { padding: 4px; }
+
+/* ---------- Deck: everything grows with the row font (itself set from the stage) ---------- */
+.is-deck .viz[data-viz="leaderboard"] .lb__plot {
+  --lb-label: calc(var(--lb-font) * 12.8);
+  --lb-pad: calc(var(--lb-font) * 3.52);
+  --lb-flag: calc(var(--lb-font) * 2.24);
+  --lb-axis: calc(var(--lb-font) * 1.76);
+  --lb-hf: calc(var(--lb-font) * 2.08);
+  --lb-key: calc(var(--lb-font) * 17.28);
+}
+.is-deck .viz[data-viz="leaderboard"] .lb__tick { font-size: calc(var(--lb-font) * 1.04); top: calc(100% + var(--lb-font) * 0.48); }
+.is-deck .viz[data-viz="leaderboard"] .lb__axtitle { font-size: var(--lb-font); line-height: calc(var(--lb-font) * 1.28); }
+.is-deck .viz[data-viz="leaderboard"] .lb__hf-flag { font-size: var(--lb-font); line-height: calc(var(--lb-font) * 1.28); }
+.is-deck .viz[data-viz="leaderboard"] .lb__hf-flag .kv-num { font-size: calc(var(--lb-font) * 1.08); }
+.is-deck .viz[data-viz="leaderboard"] .lb__rule.kv-rule--v.kv-rule--top .kv-rule__label { font-size: calc(var(--lb-font) * 1.04); }
+.is-deck .viz[data-viz="leaderboard"] .lb__rule .kv-rule__label .kv-num { font-size: calc(var(--lb-font) * 1.2); }
+.is-deck .viz[data-viz="leaderboard"] .lb__op-name { font-size: calc(var(--lb-font) * 1.2); }
+.is-deck .viz[data-viz="leaderboard"] .lb__sw { width: calc(var(--lb-font) * 0.96); height: calc(var(--lb-font) * 0.96); }
+.is-deck .viz[data-viz="leaderboard"] .lb__legend-i { font-size: calc(var(--lb-font) * 1.04); }
+.is-deck .viz[data-viz="leaderboard"] .lb__counter-n { font-size: calc(var(--lb-font) * 2.72); }
+.is-deck .viz[data-viz="leaderboard"] .lb__counter-t { font-size: calc(var(--lb-font) * 1.12); }
+.is-deck .viz[data-viz="leaderboard"] .lb__key { gap: calc(var(--lb-font) * 1.1); }
+.is-deck .viz[data-viz="leaderboard"] .lb__hint { left: calc(var(--lb-label) + var(--lb-font) * 3.52); top: calc(var(--lb-flag) + var(--lb-font) * 5.76); width: min(calc(var(--lb-font) * 35.2), calc(100% - var(--lb-label) - var(--lb-pad) - var(--lb-key) - var(--lb-font) * 5.12)); }
+.is-deck .viz[data-viz="leaderboard"] .lb__hint-t { font-size: calc(var(--lb-font) * 1.28); }

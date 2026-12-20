@@ -1,0 +1,146 @@
+/* css/viz/risk.css: Fig. 3 (clinical risk). Namespaced under .viz[data-viz="risk"].
+   Tier colours: A --danger, B --flag (fill, ink outline, ink text), C --fix,
+   low risk --surface-3. Foreseen / right --ok, false alarm --flag. */
+.viz[data-viz="risk"] .rk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-100);
+  /* geometry vars are set from the stage size by risk.js (fit): --rk-u = 1% of the stage's shorter side */
+  --rk-fs: 14px; --rk-u: 5px; --rk-top: 26px; --rk-body-s: 40px; --rk-body-d: 40px; --rk-foot-h: 72px; --rk-rp: 68px; --rk-gap: 8px; --rk-mark: 22px;
+}
+.viz[data-viz="risk"] .rk__head {
+  min-height: calc(2 * 1.3 * var(--rk-fs) * 1.07);
+  font-size: calc(var(--rk-fs) * 1.07);
+  line-height: 1.3;
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+  text-wrap: balance;
+}
+.viz[data-viz="risk"] .rk__board { position: relative; min-height: 0; }
+.viz[data-viz="risk"] .rk__layer { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); align-content: stretch; }
+.viz[data-viz="risk"] .rk-row { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; min-width: 0; }
+.viz[data-viz="risk"] .rk-main { display: grid; grid-template-rows: auto auto; gap: var(--rk-gap); min-width: 0; }
+.viz[data-viz="risk"] .rk-pic { display: none; }
+.viz[data-viz="risk"] .rk.has-pics .rk-row--pic { grid-template-columns: var(--rk-rp) minmax(0, 1fr); column-gap: calc(var(--rk-u) * 2.2); }
+.viz[data-viz="risk"] .rk.has-pics .rk-row--pic .rk-pic { display: block; line-height: 0; }
+.viz[data-viz="risk"] .rk-top { display: flex; align-items: center; gap: var(--space-75); min-height: var(--rk-top); min-width: 0; flex-wrap: nowrap; }
+.viz[data-viz="risk"] .rk-name { font-size: var(--rk-fs); font-weight: var(--weight-semibold); color: var(--text); white-space: nowrap; }
+.viz[data-viz="risk"] .rk-tag { font-size: max(12px, calc(var(--rk-fs) * 0.86)); line-height: 1; padding: 2px 5px; border: 2px dashed var(--stroke-1); color: var(--text-muted); font-family: var(--font-micro); text-transform: uppercase; letter-spacing: var(--tracking-micro); }
+:lang(zh) .viz[data-viz="risk"] .rk-tag { font-family: var(--font-sans); font-weight: var(--weight-semibold); letter-spacing: 0; text-transform: none; }
+.viz[data-viz="risk"] .rk-chips { display: inline-flex; gap: var(--space-100); margin-left: auto; }
+.viz[data-viz="risk"] .rk-body { position: relative; height: var(--rk-body-s); }
+.viz[data-viz="risk"] .rk__layer--d .rk-body { height: var(--rk-body-d); }
+
+/* Tier chip: letter square + value */
+.viz[data-viz="risk"] .rk-chip { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.viz[data-viz="risk"] .rk-chip i {
+  display: inline-grid; place-items: center; width: calc(var(--rk-fs) * 1.35); height: calc(var(--rk-fs) * 1.35);
+  border: var(--border) solid var(--stroke-1);
+  font-style: normal; font-family: var(--font-pixel); font-weight: var(--weight-bold); font-size: max(12px, calc(var(--rk-fs) * 0.93)); line-height: 1;
+}
+.viz[data-viz="risk"] .rk-chip b { font-family: var(--font-num); font-weight: var(--weight-bold); font-size: var(--rk-fs); line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.viz[data-viz="risk"] .rk-chip--A i { background: var(--danger); color: var(--surface-1); }
+.viz[data-viz="risk"] .rk-chip--B i { background: var(--flag); color: var(--on-flag); }
+.viz[data-viz="risk"] .rk-chip--C i { background: var(--fix); color: var(--surface-1); }
+[data-theme="dark"] .viz[data-viz="risk"] .rk-chip--A i,
+[data-theme="dark"] .viz[data-viz="risk"] .rk-chip--C i,
+[data-theme="dark"] .viz[data-viz="risk"] .rk-seg--A,
+[data-theme="dark"] .viz[data-viz="risk"] .rk-seg--C { color: var(--bg); }
+
+/* Strip */
+.viz[data-viz="risk"] .rk-strip {
+  position: relative; height: 100%;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+.viz[data-viz="risk"] .rk-seg {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; white-space: nowrap;
+  font-family: var(--font-num); font-weight: var(--weight-bold); font-size: max(12px, calc(var(--rk-fs) * 1)); line-height: 1; font-variant-numeric: tabular-nums;
+  box-shadow: inset 2px 0 0 var(--stroke-1);
+}
+.viz[data-viz="risk"] .rk-seg:first-child { box-shadow: none; }
+.viz[data-viz="risk"] .rk-seg__t { display: block; }
+.viz[data-viz="risk"] .rk-seg--A { background: var(--danger); color: var(--surface-1); }
+.viz[data-viz="risk"] .rk-seg--B { background: var(--flag); color: var(--on-flag); }
+.viz[data-viz="risk"] .rk-seg--C { background: var(--fix); color: var(--surface-1); }
+.viz[data-viz="risk"] .rk-seg--L { background: var(--surface-3); color: var(--text-muted); font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: max(13px, calc(var(--rk-fs) * 1)); }
+.viz[data-viz="risk"] .rk-seg--L .rk-seg__t { font-family: var(--font-sans); }
+
+/* Leader for the thin C segment */
+.viz[data-viz="risk"] .rk-leader { position: absolute; top: 100%; z-index: 2; display: flex; align-items: flex-end; gap: 6px; padding-top: 0; margin-top: 0; transform: translateX(-1px); }
+.viz[data-viz="risk"] .rk-leader__line { position: absolute; left: 0; top: 0; width: 2px; height: calc(var(--rk-fs) * 0.9); background: var(--stroke-1); }
+.viz[data-viz="risk"] .rk-leader .rk-chip { margin: calc(var(--rk-fs) * 0.9) 0 0 4px; padding: 2px 6px 2px 4px; background: var(--surface-1); border: var(--border) solid var(--stroke-1); box-shadow: 2px 2px 0 var(--stroke-1); }
+.viz[data-viz="risk"] .rk-leader .rk-chip i { width: calc(var(--rk-fs) * 1.2); height: calc(var(--rk-fs) * 1.2); font-size: 12px; border-width: 0 var(--border) 0 0; border-right: 2px solid var(--stroke-1); margin-left: -4px; }
+
+/* Key list (step 1): one block per tier, a tall coloured tab with the letter, the value and the plain description */
+.viz[data-viz="risk"] .rk-key { grid-column: 1; display: grid; grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: var(--rk-gap); padding-top: calc(var(--rk-fs) * 1.7 + 22px); margin-bottom: calc(-1 * var(--rk-foot-h)); }
+.viz[data-viz="risk"] .rk-key__item { display: grid; grid-template-columns: calc(var(--rk-mark) * 1.7) minmax(0, 1fr) auto; align-items: stretch; column-gap: calc(var(--rk-u) * 2.2); min-width: 0; }
+.viz[data-viz="risk"] .rk-key__body { display: grid; align-content: center; gap: 2px; min-width: 0; }
+.viz[data-viz="risk"] .rk-key__item > .kv-art { align-self: center; }
+.viz[data-viz="risk"] .rk-key__mark {
+  display: grid; place-items: center; min-height: calc(var(--rk-mark) * 1.7);
+  border: var(--border) solid var(--stroke-1);
+  font-family: var(--font-pixel); font-weight: var(--weight-bold); font-size: calc(var(--rk-fs) * 1.5); line-height: 1;
+  box-shadow: var(--shadow-sm);
+}
+.viz[data-viz="risk"] .rk-key__item--A .rk-key__mark { background: var(--danger); color: var(--surface-1); }
+.viz[data-viz="risk"] .rk-key__item--B .rk-key__mark { background: var(--flag); color: var(--on-flag); }
+.viz[data-viz="risk"] .rk-key__item--C .rk-key__mark { background: var(--fix); color: var(--surface-1); }
+.viz[data-viz="risk"] .rk-key__item--L .rk-key__mark { background: var(--surface-3); }
+[data-theme="dark"] .viz[data-viz="risk"] .rk-key__item--A .rk-key__mark,
+[data-theme="dark"] .viz[data-viz="risk"] .rk-key__item--C .rk-key__mark { color: var(--bg); }
+.viz[data-viz="risk"] .rk-key__pct { font-size: calc(var(--rk-fs) * 1.4); line-height: 1.1; color: var(--text); font-family: var(--font-num); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+.viz[data-viz="risk"] .rk-key__txt { font-size: max(13px, calc(var(--rk-fs) * 0.98)); line-height: 1.35; color: var(--text-muted); }
+.viz[data-viz="risk"] .rk-key__item--A .rk-key__txt { color: var(--text); }
+
+/* Dot field */
+.viz[data-viz="risk"] .rk-field { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+.viz[data-viz="risk"] .rk-body:has(> .rk-field) { background: var(--surface-1); }
+.viz[data-viz="risk"] .rk-dot { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.viz[data-viz="risk"] .rk-dot--miss { fill: var(--surface-3); stroke: var(--stroke-2); }
+.viz[data-viz="risk"] .rk-dot--ok { fill: var(--ok); stroke: none; }
+.viz[data-viz="risk"] .rk-dot--flag { fill: var(--flag); stroke: none; }
+.viz[data-viz="risk"] .rk-val { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--ok); }
+.viz[data-viz="risk"] .rk-val__n { font-size: calc(var(--rk-fs) * 1.5); line-height: 1; color: var(--ok); }
+
+/* Foot: tally and legends */
+.viz[data-viz="risk"] .rk__foot { position: relative; height: var(--rk-foot-h); }
+.viz[data-viz="risk"] .rk-tally, .viz[data-viz="risk"] .rk-leg { position: absolute; inset: 0; display: flex; align-items: center; gap: calc(var(--rk-u) * 2.5); }
+.viz[data-viz="risk"] .rk-tally__sq { display: inline-flex; gap: calc(var(--rk-u) * 0.6); flex: none; }
+.viz[data-viz="risk"] .rk-sq { display: block; width: calc(var(--rk-fs) * 0.95); height: calc(var(--rk-foot-h) * 0.55); border: var(--border) solid var(--stroke-1); background: var(--surface-1); }
+.viz[data-viz="risk"] .rk-sq[data-on="1"] { background: var(--text); }
+.viz[data-viz="risk"] .rk-sq[data-ex="1"] { border-style: dashed; }
+.viz[data-viz="risk"] .rk-tally__txt { font-size: var(--rk-fs); line-height: 1.35; color: var(--text-muted); min-width: 0; }
+.viz[data-viz="risk"] .rk-tally__txt b { font-size: calc(var(--rk-fs) * 1.35); color: var(--text); }
+.viz[data-viz="risk"] .rk-leg { gap: calc(var(--rk-u) * 3); font-size: var(--rk-fs); color: var(--text-muted); }
+.viz[data-viz="risk"] .rk-leg__col { display: grid; gap: calc(var(--rk-u) * 1.6); }
+.viz[data-viz="risk"] .rk-leg__i { display: inline-flex; align-items: center; gap: 6px; }
+.viz[data-viz="risk"] .rk-leg__sw { display: block; width: calc(var(--rk-fs) * 1.1); height: calc(var(--rk-fs) * 1.1); border: var(--border) solid var(--stroke-1); }
+.viz[data-viz="risk"] .rk-leg__sw--ok { background: var(--ok); }
+.viz[data-viz="risk"] .rk-leg__sw--flag { background: var(--flag); }
+.viz[data-viz="risk"] .rk-leg__sw--miss { background: var(--surface-3); border-color: var(--stroke-2); }
+
+/* Phones: C chip dropped (the strip row keeps A and B), tighter */
+.viz[data-viz="risk"] .rk.is-narrow .rk-chip--C { display: none; }
+.viz[data-viz="risk"] .rk.is-narrow .rk-leader .rk-chip--C { display: inline-flex; }
+.viz[data-viz="risk"] .rk.is-narrow .rk-chips { gap: var(--space-75); }
+.viz[data-viz="risk"] .rk.is-narrow .rk__head { font-size: 14px; }
+.viz[data-viz="risk"] .rk.is-narrow .rk-tally__sq { gap: 2px; }
+.viz[data-viz="risk"] .rk.is-narrow .rk-sq { width: 8px; }
+.viz[data-viz="risk"] .rk.is-narrow .rk-tally__txt { font-size: 12px; }
+
+/* Counting numbers sit in boxes of fixed width (widest value "34.8%"), right-aligned,
+   so nothing beside them moves while they count */
+.viz[data-viz="risk"] .rk-val { flex: none; justify-content: flex-end; }
+.viz[data-viz="risk"] .rk-val__n { display: inline-block; width: 5.4ch; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+
+/* The warning picture sits in a wide flex row: its plate padding must follow its own size, not the row's width */
+[data-theme="dark"] .viz[data-viz="risk"] .rk-leg > .kv-art { flex: none; padding: calc(var(--kv-art) * 0.06); }
+[data-theme="dark"] .viz[data-viz="risk"] .rk-key__item > .kv-art { flex: none; padding: calc(var(--kv-art) * 0.06); }
+.viz[data-viz="risk"] .rk-leg > .kv-art { flex: none; }

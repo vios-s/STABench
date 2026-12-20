@@ -1,0 +1,126 @@
+/* css/viz/scoring.css: styles for js/viz/scoring.js, namespaced under
+   .viz[data-viz="scoring"]. Tokens only (css/tokens.css); kit parts in css/viz/kit.css.
+   Sizes come from the stage: --kv-u (1% of its shorter side) and --kv-fs* (see docs/viz-kit.md).
+   The figure is a grid of fr rows, so it fills the stage at every size. */
+.viz[data-viz="scoring"] .sc {
+  --u: var(--kv-u);
+  --fs: var(--kv-fs);
+  --fl: var(--kv-fs-lg);
+  position: absolute;
+  inset: 0 5px 5px 0;
+  container-type: size;
+  display: grid;
+  grid-template-rows: minmax(0, 39fr) minmax(0, 14fr) minmax(0, 14fr) minmax(0, 33fr);
+  gap: calc(var(--u) * 1.6);
+}
+
+/* ---------- truth and answer: two sets of actions ---------- */
+.viz[data-viz="scoring"] .sc__sets { display: grid; grid-template-rows: 1fr 1fr; gap: calc(var(--u) * 1.6); min-height: 0; }
+.viz[data-viz="scoring"] .sc__set { display: grid; grid-template-columns: calc(var(--u) * 17) minmax(0, 1fr); align-items: center; gap: calc(var(--u) * 1.5); padding: calc(var(--u) * 0.5) calc(var(--u) * 2); border: var(--border) dashed var(--stroke-1); min-width: 0; min-height: 0; }
+.viz[data-viz="scoring"] .sc__setlab { color: var(--text); font-size: var(--fs); line-height: 1.25; }
+.viz[data-viz="scoring"] .sc__chips { display: grid; align-content: space-evenly; gap: calc(var(--u) * 0.9); }
+.viz[data-viz="scoring"] .sc .kv-trip { display: flex; width: 100%; max-width: none; }
+.viz[data-viz="scoring"] .sc .kv-trip__cell { padding: calc(var(--u) * 0.5) 18px calc(var(--u) * 0.3) calc(var(--u) * 1.6); flex: none; }
+.viz[data-viz="scoring"] .sc .kv-trip__cell--target { flex: 1 1 auto; }
+.viz[data-viz="scoring"] .sc .kv-trip__word { font-size: max(12px, calc(var(--u) * 4.2)); }
+.viz[data-viz="scoring"] .sc .kv-trip__part { display: none; }
+/* a wrong chip already shows its cross in the wrong cell: keep the red shadow, drop the second cross */
+.viz[data-viz="scoring"] .sc .kv-trip[data-state="wrong"] .kv-trip__mark { display: none; }
+/* the pair being compared in this step */
+.viz[data-viz="scoring"] .sc .kv-trip[data-focus="1"] { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- the three scores ---------- */
+.viz[data-viz="scoring"] .sc__scores { display: contents; }
+.viz[data-viz="scoring"] .sc__row {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 6) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: calc(var(--u) * 2);
+  padding: calc(var(--u) * 0.5) calc(var(--u) * 2);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
+  margin-right: 3px;
+  min-width: 0;
+  min-height: 0;
+}
+.viz[data-viz="scoring"] .sc__row[data-v="idle"] { border-style: dashed; background: var(--surface-2); box-shadow: none; }
+.viz[data-viz="scoring"] .sc__mini { display: block; width: calc(var(--u) * 5); height: calc(var(--u) * 2.8); border: var(--border) solid var(--stroke-1); background: linear-gradient(90deg, var(--accent) 50%, var(--surface-3) 50%); }
+.viz[data-viz="scoring"] .sc__marker { display: grid; place-items: center; width: calc(var(--u) * 6); height: calc(var(--u) * 6); color: var(--stroke-1); }
+.viz[data-viz="scoring"] .sc__rtext { display: grid; row-gap: 0; min-width: 0; }
+.viz[data-viz="scoring"] .sc__rname { font-family: var(--font-num); font-weight: var(--weight-bold); font-size: max(14px, calc(var(--u) * 5.1)); line-height: 1.2; color: var(--text); }
+.viz[data-viz="scoring"] .sc__rdesc { font-size: max(12px, calc(var(--u) * 4.1)); line-height: 1.3; color: var(--text-muted); }
+.viz[data-viz="scoring"] .sc__row[data-v="idle"] .sc__rname { color: var(--text-muted); }
+.viz[data-viz="scoring"] .sc__verdict { display: inline-grid; justify-items: start; align-items: center; font-size: max(12px, calc(var(--u) * 4.1)); line-height: 1.2; font-weight: var(--weight-semibold); white-space: nowrap; }
+.viz[data-viz="scoring"] .sc__vopt { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; visibility: hidden; }
+.viz[data-viz="scoring"] .sc__vopt[data-k="yes"] { color: var(--ok); }
+.viz[data-viz="scoring"] .sc__vopt[data-k="no"] { color: var(--danger); }
+.viz[data-viz="scoring"] .sc__verdict[data-v="yes"] .sc__vopt[data-k="yes"], .viz[data-viz="scoring"] .sc__verdict[data-v="no"] .sc__vopt[data-k="no"] { visibility: visible; }
+.viz[data-viz="scoring"] .sc__vico .kv-sprite { display: block; }
+
+/* MicroF1: the gauge. Name and description left, the tallies stacked at the right, the gauge below */
+.viz[data-viz="scoring"] .sc__row--MicroF1 { grid-template-rows: auto auto 1fr; align-content: stretch; row-gap: calc(var(--u) * 0.6); }
+.viz[data-viz="scoring"] .sc__row--MicroF1 > .sc__marker { grid-row: 1 / span 2; align-self: start; }
+.viz[data-viz="scoring"] .sc__row--MicroF1 > .sc__rtext { grid-row: 1 / span 2; align-self: start; }
+.viz[data-viz="scoring"] .sc__gaugewrap { grid-column: 1 / -1; grid-row: 3; align-self: end; display: grid; gap: 3px; }
+.viz[data-viz="scoring"] .sc__gauge { position: relative; height: calc(var(--u) * 7); border: var(--border) solid var(--stroke-1); background: var(--surface-3); }
+.viz[data-viz="scoring"] .sc__gauge .kv-bar { position: absolute; inset: 0; height: auto; --kv-bar-font: var(--fl); }
+.viz[data-viz="scoring"] .sc__gauge .kv-bar__val { color: var(--text); font-family: var(--font-num); }
+.viz[data-viz="scoring"] .sc__tick { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--stroke-2); pointer-events: none; z-index: 1; }
+.viz[data-viz="scoring"] .sc__axes { display: flex; justify-content: space-between; color: var(--text-faint); }
+.viz[data-viz="scoring"] .sc__axis { font-size: var(--fs); line-height: 1.2; }
+.viz[data-viz="scoring"] .sc__tallytitle { grid-column: 3; grid-row: 1; justify-self: start; color: var(--text-muted); font-size: var(--fs); white-space: nowrap; }
+.viz[data-viz="scoring"] .sc__tallies { grid-column: 3; grid-row: 2; display: grid; gap: 2px; justify-items: start; }
+.viz[data-viz="scoring"] .sc__tally { display: inline-flex; align-items: center; gap: 6px; font-size: max(12px, calc(var(--u) * 3.6)); line-height: 1.2; font-weight: var(--weight-semibold); }
+.viz[data-viz="scoring"] .sc__tally--right { color: var(--ok); }
+.viz[data-viz="scoring"] .sc__tally--wrong { color: var(--danger); }
+.viz[data-viz="scoring"] .sc__tally--missed { color: var(--text); }
+.viz[data-viz="scoring"] .sc__tally .kv-sprite { display: block; }
+.viz[data-viz="scoring"] .sc__dash { display: block; width: 12px; height: 12px; border: var(--border) dashed var(--stroke-1); }
+
+/* ---------- phone: the set's name sits on its dashed border, the axis labels go ---------- */
+@container (max-width: 470px) {
+  .viz[data-viz="scoring"] .sc { gap: 8px; padding-top: 8px; grid-template-rows: minmax(0, 38fr) minmax(0, 16fr) minmax(0, 16fr) minmax(0, 30fr); }
+  .viz[data-viz="scoring"] .sc__sets { gap: 10px; padding-top: 4px; }
+  .viz[data-viz="scoring"] .sc__set { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 10px 8px 5px; gap: 0; }
+  .viz[data-viz="scoring"] .sc__setlab { position: absolute; top: -9px; left: 8px; padding: 0 4px; background: var(--surface-1); font-size: 12px; }
+  .viz[data-viz="scoring"] .sc__axes { display: none; }
+  .viz[data-viz="scoring"] .sc__chips { gap: 6px; }
+  .viz[data-viz="scoring"] .sc .kv-trip__cell { padding: 3px 14px 2px 6px; }
+  .viz[data-viz="scoring"] .sc .kv-trip__word { font-size: 13.5px; }
+  .viz[data-viz="scoring"] .sc__row { padding: 4px 8px; column-gap: 8px; grid-template-columns: 22px minmax(0, 1fr) auto; }
+  .viz[data-viz="scoring"] .sc__marker { width: 22px; height: 22px; }
+  .viz[data-viz="scoring"] .sc__mini { width: 20px; height: 11px; }
+  .viz[data-viz="scoring"] .sc__rname { font-size: 16px; }
+  .viz[data-viz="scoring"] .sc__rdesc, .viz[data-viz="scoring"] .sc__verdict, .viz[data-viz="scoring"] .sc__tally { font-size: 13.5px; }
+  .viz[data-viz="scoring"] .sc__gauge { height: 20px; }
+  .viz[data-viz="scoring"] .sc__gauge .kv-bar { --kv-bar-font: 16px; }
+  .viz[data-viz="scoring"] .sc__row--MicroF1 { grid-template-rows: auto auto auto; align-content: center; }
+  .viz[data-viz="scoring"] .sc__row--MicroF1 > .sc__marker, .viz[data-viz="scoring"] .sc__row--MicroF1 > .sc__rtext { grid-row: 1; align-self: center; }
+  .viz[data-viz="scoring"] .sc__tallytitle { grid-column: 3; grid-row: 1; }
+  .viz[data-viz="scoring"] .sc__gaugewrap { grid-row: 2; }
+  .viz[data-viz="scoring"] .sc__tallies { grid-column: 1 / -1; grid-row: 3; display: flex; flex-wrap: wrap; gap: 2px 10px; }
+}
+
+/* ---------- short phones (360 x 740 gives a 349px stage) ---------- */
+@container (max-width: 300px) {
+  .viz[data-viz="scoring"] .sc { gap: 5px; padding-top: 5px; }
+  .viz[data-viz="scoring"] .sc__sets { gap: 8px; }
+  .viz[data-viz="scoring"] .sc__set { padding-block: 9px 3px; }
+  .viz[data-viz="scoring"] .sc__chips { gap: 4px; }
+  .viz[data-viz="scoring"] .sc .kv-trip__cell { padding: 2px 12px 1px 5px; }
+  .viz[data-viz="scoring"] .sc .kv-trip__word { font-size: 12.5px; }
+  .viz[data-viz="scoring"] .sc .kv-trip__mark { padding: 0 4px 0 3px; }
+  /* name and verdict share the first line, the description gets the full width below */
+  .viz[data-viz="scoring"] .sc__row:not(.sc__row--MicroF1) .sc__rtext { display: contents; }
+  .viz[data-viz="scoring"] .sc__row:not(.sc__row--MicroF1) .sc__marker, .viz[data-viz="scoring"] .sc__row:not(.sc__row--MicroF1) .kv-lamp { grid-row: 1 / span 2; grid-column: 1; }
+  .viz[data-viz="scoring"] .sc__row:not(.sc__row--MicroF1) .sc__rname { grid-row: 1; grid-column: 2; }
+  .viz[data-viz="scoring"] .sc__row:not(.sc__row--MicroF1) .sc__rdesc { grid-row: 2; grid-column: 2 / span 2; }
+  .viz[data-viz="scoring"] .sc__row:not(.sc__row--MicroF1) .sc__verdict { grid-row: 1; grid-column: 3; }
+  .viz[data-viz="scoring"] .sc__tally { font-size: 12.5px; gap: 4px; }
+  .viz[data-viz="scoring"] .sc__tally .kv-sprite { width: 14px; height: 14px; }
+  .viz[data-viz="scoring"] .sc__tallies { gap: 2px 8px; flex-wrap: nowrap; }
+  .viz[data-viz="scoring"] .sc__rdesc { font-size: 13px; }
+  .viz[data-viz="scoring"] .sc__rname { font-size: 15px; line-height: 1.15; }
+  .viz[data-viz="scoring"] .sc__gauge { height: 16px; }
+}

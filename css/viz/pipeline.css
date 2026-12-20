@@ -1,0 +1,172 @@
+/* css/viz/pipeline.css: styles for js/viz/pipeline.js, namespaced under
+   .viz[data-viz="pipeline"]. Tokens only (css/tokens.css); kit parts in css/viz/kit.css.
+   Every object is absolutely positioned by js (translate + size); this file
+   only gives each kind of object its look. */
+.viz[data-viz="pipeline"] .pl__canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.viz[data-viz="pipeline"] .pl__ov { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.viz[data-viz="pipeline"] .pl__o { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; box-sizing: border-box; }
+
+/* ----- the time arrow (and the two arrows into / out of the model) ----- */
+/* the line is a fixed box scaled along x; the head is its own object */
+.viz[data-viz="pipeline"] .pl__axis,
+.viz[data-viz="pipeline"] .pl__arr { height: 2px; background: var(--text); }
+.viz[data-viz="pipeline"] .pl__ah {
+  width: 12px;
+  height: 12px;
+  background: var(--text);
+  clip-path: polygon(0 0, 3px 0, 3px 2px, 6px 2px, 6px 4px, 9px 4px, 9px 5px, 12px 5px, 12px 7px, 9px 7px, 9px 8px, 6px 8px, 6px 10px, 3px 10px, 3px 12px, 0 12px);
+}
+.viz[data-viz="pipeline"] .pl__arr { background: var(--accent); }
+.viz[data-viz="pipeline"] .pl__ah--a { background: var(--accent); }
+
+/* ----- timeline tiles ----- */
+/* an earlier step: the tool picture, and the action written under it */
+.viz[data-viz="pipeline"] .pl__hist {
+  overflow: hidden;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-3);
+  transition: background-color 240ms steps(3), box-shadow 240ms steps(3);
+}
+.viz[data-viz="pipeline"] .pl__hist.is-lit { background: var(--surface-1); box-shadow: 3px 3px 0 var(--accent); }
+/* the picture and the text of an earlier step are their own objects (only translate, scale, fade) */
+.viz[data-viz="pipeline"] .pl__o.kv-art.pl__ha, .viz[data-viz="pipeline"] .pl__o.kv-art { max-width: none; }
+.viz[data-viz="pipeline"] .pl__htx { display: grid; justify-items: center; align-content: end; font-size: 13.5px; line-height: 20px; white-space: nowrap; text-align: center; }
+.viz[data-viz="pipeline"] .is-phone .pl__htx { font-size: 13px; line-height: 17px; }
+.viz[data-viz="pipeline"] .pl__htx .pl__t1, .viz[data-viz="pipeline"] .pl__htx .pl__t2, .viz[data-viz="pipeline"] .pl__htx .pl__t3 { font-weight: var(--weight-semibold); }
+
+/* the real frames of the strip (nothing is drawn over them) */
+.viz[data-viz="pipeline"] .pl__tfr { line-height: 0; transition: box-shadow 240ms steps(3); }
+.viz[data-viz="pipeline"] .pl__tfr .kv-photo { width: 100%; height: 100%; }
+.viz[data-viz="pipeline"] .pl__tfr.is-lit { box-shadow: 2px 2px 0 var(--accent); }
+/* "..." between the first two and the last two frames, "+2" before the last two steps (phone) */
+.viz[data-viz="pipeline"] .pl__tell {
+  display: grid;
+  place-items: center;
+  border: var(--border) dashed var(--stroke-2);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  overflow: hidden;
+}
+
+/* the "?" tile: an empty shell (scales); the glyph and label are separate objects */
+.viz[data-viz="pipeline"] .pl__next {
+  border: var(--border) dashed var(--stroke-1);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 var(--stroke-1);
+  transition: background-color 240ms steps(3), box-shadow 240ms steps(3);
+}
+.viz[data-viz="pipeline"] .pl__nq { display: grid; place-items: center; font-size: 76px; line-height: 76px; text-align: center; font-weight: var(--weight-bold); color: var(--accent-text, var(--text)); white-space: nowrap; }
+.viz[data-viz="pipeline"] .pl__nl { text-align: center; white-space: nowrap; font-size: 14px; line-height: 17px; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="pipeline"] .pl__next.is-lit { border-style: solid; background: var(--accent); box-shadow: 4px 4px 0 var(--stroke-1); }
+/* the text objects declare the tile's fill themselves (same state class as the shell) */
+.viz[data-viz="pipeline"] .pl__nq, .viz[data-viz="pipeline"] .pl__nl { background: var(--surface-2); transition: background-color 240ms steps(3); }
+.viz[data-viz="pipeline"] .pl__nq.is-lit, .viz[data-viz="pipeline"] .pl__nl.is-lit { color: var(--on-accent); background: var(--accent); }
+.reduced-motion .viz[data-viz="pipeline"] .pl__nq, .reduced-motion .viz[data-viz="pipeline"] .pl__nl { transition: none; }
+
+/* ----- labels ----- */
+.viz[data-viz="pipeline"] .pl__lbl { font-size: 13px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+.viz[data-viz="pipeline"] .pl__lbl--between { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-75); }
+.viz[data-viz="pipeline"] .pl__lbl .pl__mark { font-family: var(--font-num); font-weight: 700; font-size: 13px; color: var(--text-muted); letter-spacing: 0; }
+.viz[data-viz="pipeline"] .is-phone .pl__lbl .pl__mark { display: none; }
+.viz[data-viz="pipeline"] .is-phone .pl__lbl--between { justify-content: flex-start; }
+.viz[data-viz="pipeline"] .is-phone .pl__lbl { font-size: 12.5px; }
+.viz[data-viz="pipeline"] .pl__sec { white-space: normal; line-height: 1.25; color: var(--text-muted); }
+
+/* ----- cards ----- */
+.viz[data-viz="pipeline"] .pl__card {
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: var(--shadow);
+}
+/* a card's tab is its own object (translated to the card's top edge) */
+.viz[data-viz="pipeline"] .pl__tab {
+  padding: 1px 8px 0;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-3);
+  color: var(--text);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.viz[data-viz="pipeline"] .pl__tab--out { background: var(--accent); color: var(--on-accent); }
+.viz[data-viz="pipeline"] .pl__dv { border-left: 2px dotted var(--stroke-2); width: 2px; }
+
+/* ----- the text log (history as text) ----- */
+.viz[data-viz="pipeline"] .pl__ln {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 20px;
+  white-space: nowrap;
+  color: var(--text);
+}
+.viz[data-viz="pipeline"] .pl__br { color: var(--text-faint); }
+.viz[data-viz="pipeline"] .pl__t1 { color: var(--hue-c-text); font-weight: var(--weight-semibold); }
+.viz[data-viz="pipeline"] .pl__t2 { color: var(--hue-a-text); font-weight: var(--weight-semibold); }
+.viz[data-viz="pipeline"] .pl__t3 { color: var(--hue-b-text); font-weight: var(--weight-semibold); }
+
+.viz[data-viz="pipeline"] .pl__phase {
+  display: grid;
+  align-content: center;
+  padding: 4px 8px;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-2);
+  box-shadow: 3px 3px 0 var(--accent);
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+.viz[data-viz="pipeline"] .pl__sum { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; font-weight: var(--weight-semibold); white-space: nowrap; color: var(--text); }
+.viz[data-viz="pipeline"] .pl__o.kv-art { width: var(--kv-art); }
+/* % padding on an absolute box follows the canvas width: use the picture's own size */
+.viz[data-viz="pipeline"] .pl__o.kv-art { padding: 0; }
+[data-theme="dark"] .viz[data-viz="pipeline"] .pl__o.kv-art { padding: calc(var(--kv-art) * 0.06); }
+
+/* ----- the model ----- */
+.viz[data-viz="pipeline"] .pl__mdl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: 4px 4px 0 var(--accent);
+  color: var(--stroke-1);
+}
+.viz[data-viz="pipeline"] .pl__mt { display: grid; justify-items: center; gap: 2px; color: var(--text); }
+.viz[data-viz="pipeline"] .pl__mn { font-size: 13px; line-height: 1.2; font-weight: var(--weight-semibold); }
+.viz[data-viz="pipeline"] .pl__mv { font-family: var(--font-micro); font-style: normal; font-size: 12px; line-height: 1.2; color: var(--text-muted); letter-spacing: var(--tracking-micro); }
+.viz[data-viz="pipeline"] .is-phone .pl__mdl { flex-direction: row; gap: 10px; padding: 0 10px; }
+.viz[data-viz="pipeline"] .pl__mdl .kv-art { flex: none; padding: 0; }
+[data-theme="dark"] .viz[data-viz="pipeline"] .pl__mdl .kv-art { padding: calc(var(--kv-art) * 0.06); }
+.viz[data-viz="pipeline"] .is-phone .pl__mt { justify-items: start; }
+.viz[data-viz="pipeline"] .pl__pk { background: var(--accent); border: 2px solid var(--stroke-1); box-sizing: content-box; width: 4px; height: 4px; }
+
+/* ----- the answer ----- */
+.viz[data-viz="pipeline"] .pl__brace { font-size: 44px; line-height: 44px; font-weight: var(--weight-bold); color: var(--text-faint); }
+.viz[data-viz="pipeline"] .pl__pen {
+  display: inline-flex;
+  padding: 3px 10px 3px 8px;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--flag);
+  color: var(--on-flag);
+  font-size: 12.5px;
+  line-height: 1.3;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+.viz[data-viz="pipeline"] .is-phone .pl__pen { white-space: normal; width: 150px; }
+.viz[data-viz="pipeline"] .pl__link { stroke: var(--accent); stroke-width: 2px; stroke-linecap: butt; }
+.viz[data-viz="pipeline"] .pl__linkend { fill: var(--accent); }
+
+.reduced-motion .viz[data-viz="pipeline"] .pl__hist,
+.reduced-motion .viz[data-viz="pipeline"] .pl__tfr,
+.reduced-motion .viz[data-viz="pipeline"] .pl__next { transition: none; }
+
+/* dashed placeholder where the 8 frames will arrive (step 2) */
+.viz[data-viz="pipeline"] .pl__pslot { border: var(--border) dashed var(--stroke-2); background: var(--surface-2); }
+
+.viz[data-viz="pipeline"] .is-phone .pl__tell { font-size: 13px; border-color: var(--stroke-1); }

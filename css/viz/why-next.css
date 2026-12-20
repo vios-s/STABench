@@ -1,0 +1,158 @@
+/* css/viz/why-next.css: styles for js/viz/why-next.js, namespaced under
+   .viz[data-viz="why-next"]. Three rows (NOW, NEXT, response) joined by
+   pixel arrows. The rows share the full stage height (grid fr rows), sizes
+   come from the stage units --kv-u / --kv-fs (kit). Nothing is drawn over a
+   frame or a picture: pictures sit in their own grid cells. Tokens only. */
+.viz[data-viz="why-next"] .wn__scene { position: absolute; inset: 0; container-type: size; }
+.viz[data-viz="why-next"] .wn__inner {
+  --wn-u: var(--kv-u, 1cqmin);
+  --wn-lh: calc(var(--wn-u) * 3.5);
+  --wn-gap: calc(var(--wn-u) * 2.4);
+  --wn-padx: calc(var(--wn-u) * 2.4);
+  --wn-pady: calc(var(--wn-u) * 2);
+  --wn-c1: calc(var(--wn-u) * 48);
+  --wn-c1r: var(--wn-c1);
+  --wn-pic: calc(var(--wn-u) * 18);
+  --wn-art: calc(var(--wn-u) * 21.5);
+  --wn-nurse: calc(var(--wn-u) * 28);
+  --wn-warn: calc(var(--wn-u) * 25);
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1.45fr) var(--wn-lh) minmax(0, 1.05fr) var(--wn-lh) minmax(0, 1.3fr);
+}
+
+/* ---------- rows ---------- */
+.viz[data-viz="why-next"] .wn__row {
+  display: grid;
+  grid-template-columns: var(--wn-c1r) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--wn-gap);
+  padding: var(--wn-pady) var(--wn-padx);
+  min-height: 0;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-2);
+  box-shadow: 3px 3px 0 var(--stroke-1);
+  transition: box-shadow 240ms steps(3), background-color 240ms steps(3);
+}
+.viz[data-viz="why-next"] .wn__row[data-focus="true"] { background: var(--surface-1); box-shadow: 5px 5px 0 var(--accent); }
+.viz[data-viz="why-next"] .wn__row[data-tone="warn"][data-focus="true"] { box-shadow: 5px 5px 0 var(--flag); }
+.viz[data-viz="why-next"] .wn__row[data-ghost="true"] { border-style: dashed; box-shadow: none; background: transparent; }
+.viz[data-viz="why-next"] .wn__body { display: grid; gap: calc(var(--wn-u) * 1.2); min-width: 0; align-content: center; }
+.viz[data-viz="why-next"] .wn__lab { color: var(--text-muted); font-size: var(--kv-fs-sm, 12px); }
+
+/* NOW row: frame | label + count / hook picture / chip */
+.viz[data-viz="why-next"] .wn__row--now { grid-template-columns: var(--wn-c1) minmax(0, 1fr); }
+.viz[data-viz="why-next"] .wn__frame { min-width: 0; align-self: center; }
+.viz[data-viz="why-next"] .wn__side { display: grid; grid-template-rows: auto minmax(0, 1fr); align-self: stretch; min-width: 0; row-gap: calc(var(--wn-u) * 1.2); }
+.viz[data-viz="why-next"] .wn__sidehead { display: flex; align-items: center; justify-content: space-between; gap: var(--wn-gap); min-height: calc(var(--wn-u) * 5.5); }
+.viz[data-viz="why-next"] .wn__mid { display: flex; align-items: center; gap: var(--wn-gap); min-height: 0; min-width: 0; }
+.viz[data-viz="why-next"] .wn__hook { display: grid; place-items: center; flex: none; }
+.viz[data-viz="why-next"] .wn__chip { min-width: 0; }
+
+/* pictures: each in its own cell, centred, never overlapped */
+.viz[data-viz="why-next"] .wn__stack { display: grid; }
+.viz[data-viz="why-next"] .wn__stack > * { grid-area: 1 / 1; }
+.viz[data-viz="why-next"] .wn__vis { display: grid; place-items: center; min-width: 0; }
+.viz[data-viz="why-next"] .wn__vis > * { align-self: center; justify-self: center; }
+.viz[data-viz="why-next"] .wn__ghostbox { display: block; width: var(--wn-nurse); height: var(--wn-nurse); border: var(--border) dashed var(--stroke-2); }
+
+/* chips: left-aligned, sized from the stage font */
+.viz[data-viz="why-next"] .wn__row .kv-trip { justify-self: start; }
+.viz[data-viz="why-next"] .wn__row .kv-trip__word { font-size: calc(var(--kv-fs, 14px) * 1.05); }
+.viz[data-viz="why-next"] .wn__row .kv-trip--sm .kv-trip__cell { padding: calc(var(--wn-u) * 1.3) calc(var(--wn-u) * 1.8) calc(var(--wn-u) * 1); }
+
+/* the predicted-action chip is the answer: it is drawn larger than the NOW chip */
+.viz[data-viz="why-next"] .wn__row--next .kv-trip__word { font-size: calc(var(--kv-fs, 14px) * 1.3); }
+.viz[data-viz="why-next"] .wn__row--next .kv-trip--sm .kv-trip__cell { padding: calc(var(--wn-u) * 1.8) calc(var(--wn-u) * 2.4) calc(var(--wn-u) * 1.4); }
+
+/* ---------- the response slot: three variants share one place ---------- */
+.viz[data-viz="why-next"] .wn__var { display: grid; gap: calc(var(--wn-u) * 1.2); align-content: center; min-width: 0; }
+.viz[data-viz="why-next"] .wn__msg { display: inline-flex; align-items: center; gap: var(--space-75); font-size: var(--kv-fs-lg, 20px); line-height: 1.25; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="why-next"] .wn__msg--wait { color: var(--text-muted); font-weight: var(--weight-regular); font-size: var(--kv-fs, 14px); }
+.viz[data-viz="why-next"] .wn__tick { display: inline-flex; line-height: 0; }
+.viz[data-viz="why-next"] .wn__tick .kv-sprite { width: calc(var(--wn-u) * 5); height: calc(var(--wn-u) * 5); }
+.viz[data-viz="why-next"] .wn__msg--warn {
+  justify-self: start;
+  padding: calc(var(--wn-u) * 1) calc(var(--wn-u) * 2.2);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--flag);
+  color: var(--on-flag);
+  box-shadow: 3px 3px 0 var(--stroke-1);
+}
+
+/* ---------- counter in the NOW row ---------- */
+.viz[data-viz="why-next"] .wn__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-75);
+  padding: calc(var(--wn-u) * 0.4) calc(var(--wn-u) * 1.6);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  font-size: var(--kv-fs-sm, 12px);
+  line-height: 1.3;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.viz[data-viz="why-next"] .wn__countnum { font-size: var(--kv-fs-lg, 20px); line-height: 1; color: var(--text); }
+
+/* ---------- arrows between rows: --p drives shaft and head ---------- */
+.viz[data-viz="why-next"] .wn__link {
+  display: grid;
+  grid-template-columns: var(--wn-c1) minmax(0, 1fr);
+  column-gap: var(--wn-gap);
+  height: var(--wn-lh);
+  padding: 0 calc(var(--wn-padx) + var(--border));
+  flex: none;
+}
+.viz[data-viz="why-next"] .wn__arrow { --p: 0; position: relative; display: block; height: 100%; }
+.viz[data-viz="why-next"] .wn__shaft {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  width: 2px;
+  height: calc(100% - 5px);
+  transform-origin: 50% 0;
+  transform: scaleY(var(--p));
+  background: var(--stroke-1);
+}
+.viz[data-viz="why-next"] .wn__head {
+  position: absolute;
+  left: calc(50% - 6px);
+  top: 0;
+  transform: translateY(calc(var(--p) * (var(--wn-lh) - 6px)));
+  width: 12px;
+  height: 6px;
+  opacity: min(1, calc(var(--p) * 30));
+  background:
+    linear-gradient(var(--stroke-1), var(--stroke-1)) 0 0 / 12px 2px no-repeat,
+    linear-gradient(var(--stroke-1), var(--stroke-1)) 2px 2px / 8px 2px no-repeat,
+    linear-gradient(var(--stroke-1), var(--stroke-1)) 4px 4px / 4px 2px no-repeat;
+}
+.reduced-motion .viz[data-viz="why-next"] .wn__row { transition: none; }
+
+/* ---------- phone: label line, frame + picture, chip below ---------- */
+@container (max-width: 430px) {
+  .viz[data-viz="why-next"] .wn__inner { --wn-gap: 6px; --wn-padx: 8px; --wn-pady: 3px; --wn-lh: 10px; --wn-c1: 120px; --wn-c1r: 72px; --wn-pic: 72px; --wn-art: 72px; --wn-nurse: 72px; --wn-warn: 72px; grid-template-rows: none; align-content: center; grid-auto-flow: row; }
+  .viz[data-viz="why-next"] .wn__row { row-gap: 3px; }
+  .viz[data-viz="why-next"] .wn__row--now { grid-template-columns: var(--wn-c1) var(--wn-pic) minmax(0, 1fr); grid-template-areas: "lab lab count" "frame hook ." "chip chip chip"; }
+  .viz[data-viz="why-next"] .wn__side, .viz[data-viz="why-next"] .wn__sidehead, .viz[data-viz="why-next"] .wn__mid { display: contents; }
+  .viz[data-viz="why-next"] .wn__frame { grid-area: frame; }
+  .viz[data-viz="why-next"] .wn__row--now .wn__lab { grid-area: lab; }
+  .viz[data-viz="why-next"] .wn__count { grid-area: count; justify-self: end; }
+  .viz[data-viz="why-next"] .wn__hook { grid-area: hook; }
+  .viz[data-viz="why-next"] .wn__chip { grid-area: chip; }
+  .viz[data-viz="why-next"] .wn__row .kv-trip__word { font-size: 13px; }
+  .viz[data-viz="why-next"] .wn__row .kv-trip--sm .kv-trip__cell { padding: 4px 4px 3px; }
+  .viz[data-viz="why-next"] .wn__msg { font-size: 14px; }
+  .viz[data-viz="why-next"] .wn__lab { font-size: 12px; }
+  .viz[data-viz="why-next"] .wn__tick .kv-sprite { width: 16px; height: 16px; }
+}
+
+/* ---------- wide but very short stages (stacked tablet): three columns ---------- */
+@container (max-height: 340px) and (min-width: 600px) {
+  .viz[data-viz="why-next"] .wn__inner { display: grid; grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: center; --wn-c1: 150px; --wn-pic: 72px; --wn-art: 84px; --wn-nurse: 110px; --wn-warn: 96px; }
+  .viz[data-viz="why-next"] .wn__link { display: none; }
+  .viz[data-viz="why-next"] .wn__row { grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; padding: 6px 10px; }
+  .viz[data-viz="why-next"] .wn__row--now { grid-template-columns: minmax(0, 1fr); }
+  .viz[data-viz="why-next"] .wn__vis { justify-items: start; }
+}

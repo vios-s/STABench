@@ -1,0 +1,195 @@
+/* css/viz/lineup.css: styles for js/viz/lineup.js, namespaced under
+   .viz[data-viz="lineup"]. Tokens only (css/tokens.css); kit parts in css/viz/kit.css.
+   Sizes come from the stage: --kv-u (1% of its shorter side) and --kv-fs* (docs/viz-kit.md).
+   Every scene is a grid with fr rows, so it fills the stage at every size. */
+.viz[data-viz="lineup"] .lu {
+  --u: var(--kv-u);
+  --fs: var(--kv-fs);
+  --fl: var(--kv-fs-lg);
+  --lu-op-pic: max(72px, calc(var(--u) * 30));
+  --lu-bot: max(72px, calc(var(--u) * 19));
+  --lu-rule-pic: max(72px, calc(var(--u) * 21));
+  --lu-vid: max(72px, calc(var(--u) * 14));
+  position: absolute;
+  inset: 0 5px 5px 0;
+  container-type: size;
+}
+.viz[data-viz="lineup"] .lu__scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: calc(var(--u) * 1.2);
+  min-height: 0;
+  padding-bottom: 2px;
+}
+.viz[data-viz="lineup"] .lu__ops { grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr); }
+.viz[data-viz="lineup"] .lu__models { grid-template-rows: auto repeat(3, minmax(0, 1fr)); }
+.viz[data-viz="lineup"] .lu__rules { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: calc(var(--u) * 0.9); }
+
+/* ---------- shared: a big counter with its label ---------- */
+.viz[data-viz="lineup"] .lu__total { display: flex; align-items: baseline; gap: calc(var(--u) * 2); }
+.viz[data-viz="lineup"] .lu__totnum { font-size: calc(var(--fl) * 2.6); line-height: 1; color: var(--text); display: inline-block; min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
+.viz[data-viz="lineup"] .lu__totnum--big { min-width: 4.7ch; }
+.viz[data-viz="lineup"] .lu__probe { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+.viz[data-viz="lineup"] .lu__totlab { font-size: calc(var(--fl) * 1.2); line-height: 1.3; font-weight: var(--weight-semibold); color: var(--text-muted); }
+
+/* ---------- scene 1: two operations ---------- */
+.viz[data-viz="lineup"] .lu__split { display: flex; height: calc(var(--u) * 4); border: var(--border) solid var(--stroke-1); background: var(--surface-3); overflow: hidden; }
+.viz[data-viz="lineup"] .lu__seg { display: block; height: 100%; flex: none; }
+.viz[data-viz="lineup"] .lu__seg--lc { background: var(--accent); border-right: var(--border) solid var(--stroke-1); }
+.viz[data-viz="lineup"] .lu__seg--rarp { background: var(--text); }
+.viz[data-viz="lineup"] .lu__op {
+  --op: var(--accent);
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: calc(var(--u) * 0.4);
+  margin-right: 3px;
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 2) calc(var(--u) * 0.6) calc(var(--u) * 2 + 6px);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: inset 6px 0 0 var(--op), var(--shadow-sm);
+}
+.viz[data-viz="lineup"] .lu__op--rarp { --op: var(--text); }
+.viz[data-viz="lineup"] .lu__ophead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-75); flex-wrap: wrap; }
+.viz[data-viz="lineup"] .lu__opwho { display: inline-flex; align-items: baseline; gap: var(--space-75); font-size: calc(var(--fl) * 1.3); font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="lineup"] .lu__optag { color: var(--text-faint); }
+.viz[data-viz="lineup"] .lu__opdata { padding: 1px 6px; border: var(--border) solid var(--stroke-1); background: var(--surface-2); color: var(--text); }
+.viz[data-viz="lineup"] .lu__opbody { display: flex; align-items: center; gap: calc(var(--u) * 3); min-height: 0; }
+.viz[data-viz="lineup"] .lu__opright { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-75) calc(var(--u) * 3); flex: 1 1 auto; min-width: 0; }
+.viz[data-viz="lineup"] .lu__total--bot { align-items: center; }
+.viz[data-viz="lineup"] .lu__opcount { display: grid; gap: 4px; }
+.viz[data-viz="lineup"] .lu__opnum { font-size: calc(var(--fl) * 2.5); line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; display: inline-block; min-width: 4.7ch; text-align: right; }
+.viz[data-viz="lineup"] .lu__oplab { font-size: calc(var(--fs) * 1.2); line-height: 1.3; color: var(--text-muted); }
+.viz[data-viz="lineup"] .lu__opvids { display: grid; gap: 6px; justify-items: start; }
+.viz[data-viz="lineup"] .lu__dots { --dot: calc(var(--u) * 3.6); display: grid; grid-template-columns: repeat(var(--cols), var(--dot)); gap: calc(var(--u) * 0.8); }
+.viz[data-viz="lineup"] .lu__dot { width: var(--dot); height: var(--dot); background: var(--surface-3); }
+.viz[data-viz="lineup"] .lu__dot[data-on="1"] { background: var(--op); }
+
+/* ---------- scene 2: the roster ---------- */
+.viz[data-viz="lineup"] .lu__group { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(var(--u) * 1); min-height: 0; }
+.viz[data-viz="lineup"] .lu__ghead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-100); padding-bottom: 4px; border-bottom: var(--dotted); }
+.viz[data-viz="lineup"] .lu__ghead .kv-swatch { color: var(--text); font-size: calc(var(--fs) * 1.45); font-weight: var(--weight-semibold); }
+.viz[data-viz="lineup"] .lu__ghead .kv-swatch__box { width: calc(var(--u) * 4); height: calc(var(--u) * 4); }
+.viz[data-viz="lineup"] .lu__gcount { font-size: calc(var(--fl) * 1.6); line-height: 1; color: var(--text); }
+.viz[data-viz="lineup"] .lu__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: calc(var(--u) * 1.4); margin-right: 3px; min-height: 0; }
+.viz[data-viz="lineup"] .lu__tile {
+  --hue: var(--hue-a);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: 3px 3px 0 var(--stroke-1);
+  transition: transform 220ms steps(3), box-shadow 220ms steps(3);
+}
+.viz[data-viz="lineup"] .lu__tile::before { content: ""; align-self: stretch; flex: none; width: calc(var(--u) * 1.6); background: var(--hue); border-right: var(--border) solid var(--stroke-1); }
+.viz[data-viz="lineup"] .lu__tile--b { --hue: var(--hue-b); }
+.viz[data-viz="lineup"] .lu__tile--c { --hue: var(--hue-c); }
+.viz[data-viz="lineup"] .lu__tilename { align-self: stretch; display: flex; align-items: center; padding: 0 calc(var(--u) * 1.2); font-size: calc(var(--fs) * 1.08); line-height: 1.25; font-weight: var(--weight-semibold); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* a slot waiting for its model: dashed, empty */
+.viz[data-viz="lineup"] .lu__tile[data-on="0"] { border-style: dashed; background: var(--surface-2); box-shadow: none; transform: translate(3px, 3px); }
+.viz[data-viz="lineup"] .lu__tile[data-on="0"]::before { background: var(--surface-3); border-right-style: dashed; }
+.viz[data-viz="lineup"] .lu__tile[data-on="0"] .lu__tilename { color: transparent; }
+
+/* ---------- scene 3: the rules ---------- */
+.viz[data-viz="lineup"] .lu__rhead { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3); margin-right: 3px; padding: calc(var(--u) * 0.8) calc(var(--u) * 2.4); border: var(--border) dashed var(--stroke-1); background: var(--surface-2); }
+.viz[data-viz="lineup"] .lu__rsee { display: flex; align-items: center; gap: calc(var(--u) * 2); min-width: 0; }
+.viz[data-viz="lineup"] .lu__rlast { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+.viz[data-viz="lineup"] .lu__rlabel { font-size: calc(var(--fs) * 1.05); line-height: 1.2; font-weight: var(--weight-semibold); color: var(--text-muted); }
+.viz[data-viz="lineup"] .lu__novid { display: inline-flex; align-items: center; gap: var(--space-75); flex: none; }
+.viz[data-viz="lineup"] .lu__noglyph { display: inline-flex; color: var(--danger); }
+.viz[data-viz="lineup"] .lu__novidlab { font-size: calc(var(--fs) * 1.15); line-height: 1.3; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="lineup"] .lu__clone { position: absolute; z-index: 2; margin: 0; pointer-events: none; opacity: 0; }
+.viz[data-viz="lineup"] .lu__rule {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "pic body" "pic slot";
+  align-content: center;
+  align-items: center;
+  column-gap: calc(var(--u) * 2.4);
+  row-gap: calc(var(--u) * 0.2);
+  margin-right: 3px;
+  padding: calc(var(--u) * 0.3) calc(var(--u) * 2.4);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
+}
+.viz[data-viz="lineup"] .lu__rule > .kv-art { grid-area: pic; }
+.viz[data-viz="lineup"] .lu__rbody { grid-area: body; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+.viz[data-viz="lineup"] .lu__rslot { grid-area: slot; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; align-self: end; }
+.viz[data-viz="lineup"] .lu__rslot::before { content: "\2192"; order: -1; font-family: var(--font-num); font-weight: var(--weight-bold); font-size: calc(var(--fs) * 1.4); color: var(--text-muted); }
+.viz[data-viz="lineup"] .lu__bars { display: grid; gap: 2px; flex: 1 1 100%; max-width: 100%; }
+.viz[data-viz="lineup"] .lu__btrack { display: block; height: calc(var(--u) * 1.1); border: 1px solid var(--stroke-1); background: var(--surface-3); }
+.viz[data-viz="lineup"] .lu__bfill { display: block; height: 100%; background: var(--hue-b); transform-origin: left; transform: scaleX(0); }
+.viz[data-viz="lineup"] .lu__bars[data-hi="1"] .lu__btrack:first-child .lu__bfill { background: var(--accent); }
+.viz[data-viz="lineup"] .lu__rname { font-size: calc(var(--fl) * 1.25); line-height: 1.1; color: var(--text); }
+.viz[data-viz="lineup"] .lu__rtext { flex: 1 1 140px; font-size: max(12px, calc(var(--u) * 3.4)); line-height: 1.35; color: var(--text-muted); text-wrap: pretty; }
+/* the chips inside the rules scene follow the stage size too */
+.viz[data-viz="lineup"] .lu__scene .kv-trip--sm .kv-trip__word { font-size: max(12px, calc(var(--u) * 3.5)); }
+.viz[data-viz="lineup"] .lu__scene .kv-trip--sm .kv-trip__cell { padding: calc(var(--u) * 0.7) calc(var(--u) * 1.4) calc(var(--u) * 0.5); }
+
+/* ---------- compact: phone figure box, or a short stage ---------- */
+@container (max-width: 420px) {
+  .viz[data-viz="lineup"] .lu__scene { gap: var(--space-75); }
+  .viz[data-viz="lineup"] .lu__totnum { font-size: 34px; }
+  .viz[data-viz="lineup"] .lu__totlab { font-size: 14px; }
+  .viz[data-viz="lineup"] .lu__op { padding: var(--space-75) var(--space-75) var(--space-75) calc(var(--space-75) + 6px); gap: 6px; }
+  .viz[data-viz="lineup"] .lu__opwho { font-size: 15px; }
+  .viz[data-viz="lineup"] .lu__opnum { font-size: 30px; }
+  .viz[data-viz="lineup"] .lu__dots { --dot: 9px; gap: 3px; }
+  .viz[data-viz="lineup"] .lu__opbody { gap: var(--space-100); }
+  .viz[data-viz="lineup"] .lu__scene { --lu-op-pic: 80px; --lu-bot: 64px; --lu-rule-pic: 64px; --lu-vid: 64px; }
+  .viz[data-viz="lineup"] .lu__opright { gap: 4px 10px; }
+  .viz[data-viz="lineup"] .lu__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .viz[data-viz="lineup"] .lu__tilename { font-size: 12.5px; padding: 2px 6px 1px; }
+  .viz[data-viz="lineup"] .lu__tiles { gap: 5px; }
+  .viz[data-viz="lineup"] .lu__ghead .kv-swatch { font-size: 13px; }
+  .viz[data-viz="lineup"] .lu__group { gap: 6px; }
+  .viz[data-viz="lineup"] .lu__rule { column-gap: var(--space-100); padding: var(--space-50, 4px) var(--space-100); }
+  .viz[data-viz="lineup"] .lu__rhead { padding: var(--space-50, 4px) var(--space-100); gap: var(--space-100); }
+  .viz[data-viz="lineup"] .lu__rname { font-size: 16px; }
+  .viz[data-viz="lineup"] .lu__rtext { font-size: 12.5px; line-height: 1.3; flex-basis: 100px; }
+  .viz[data-viz="lineup"] .lu__novidlab { font-size: 13px; }
+  .viz[data-viz="lineup"] .lu__rhead { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; justify-content: stretch; column-gap: var(--space-100); row-gap: 4px; }
+  .viz[data-viz="lineup"] .lu__rsee, .viz[data-viz="lineup"] .lu__rlast { display: contents; }
+  .viz[data-viz="lineup"] .lu__rsee > .kv-art { grid-column: 1; grid-row: 1 / span 3; }
+  .viz[data-viz="lineup"] .lu__novid { grid-column: 2; grid-row: 1; }
+  .viz[data-viz="lineup"] .lu__rlast > * { grid-column: 2; }
+  .viz[data-viz="lineup"] .lu .kv-trip--sm .kv-trip__cell, .viz[data-viz="lineup"] .lu__scene .kv-trip--sm .kv-trip__cell { padding: 3px 4px 2px; }
+  .viz[data-viz="lineup"] .lu__scene .kv-trip--sm .kv-trip__word { font-size: 12px; }
+  .viz[data-viz="lineup"] .lu__rslot .lu__rlabel { display: none; }
+  .viz[data-viz="lineup"] .lu__rslot { flex-wrap: nowrap; gap: 6px; }
+  .viz[data-viz="lineup"] .lu__rslot::before { font-size: 16px; }
+  .viz[data-viz="lineup"] .lu__btrack { height: 4px; }
+  .viz[data-viz="lineup"] .lu__bars { gap: 1px; }
+  .viz[data-viz="lineup"] .lu__rule { row-gap: 1px; }
+}
+/* very narrow phones (360px): the second column is a little wider, for the longest model name */
+@container (max-width: 300px) {
+  .viz[data-viz="lineup"] .lu__tiles { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .viz[data-viz="lineup"] .lu__tilename { font-size: 12px; padding: 2px 5px 1px; }
+  .viz[data-viz="lineup"] .lu__tile::before { width: 6px; }
+  .viz[data-viz="lineup"] .lu__scene { --lu-op-pic: 64px; gap: 4px; }
+  .viz[data-viz="lineup"] .lu__op { padding-top: 4px; padding-bottom: 4px; gap: 3px; }
+  .viz[data-viz="lineup"] .lu__ophead { flex-wrap: nowrap; }
+  .viz[data-viz="lineup"] .lu__dots { --dot: 7px; gap: 2px; }
+  .viz[data-viz="lineup"] .lu__opwho { font-size: 14px; gap: 4px; white-space: nowrap; }
+  .viz[data-viz="lineup"] .lu__opdata { padding: 0 4px; white-space: nowrap; }
+  .viz[data-viz="lineup"] .lu__totnum { font-size: 28px; }
+  .viz[data-viz="lineup"] .lu__tiles { gap: 4px; }
+  .viz[data-viz="lineup"] .lu__tilename { padding: 1px 5px 0; }
+  .viz[data-viz="lineup"] .lu__group { gap: 3px; }
+  .viz[data-viz="lineup"] .lu__rslot::before { display: none; }
+  .viz[data-viz="lineup"] .lu__rule { column-gap: 6px; padding-left: 6px; padding-right: 6px; }
+  .viz[data-viz="lineup"] .lu__rhead { padding-left: 6px; padding-right: 6px; column-gap: 6px; }
+  .viz[data-viz="lineup"] .lu__scene .kv-trip--sm .kv-trip__cell { padding: 3px 3px 2px; }
+}
+.reduced-motion .viz[data-viz="lineup"] .lu__tile { transition: none; }
+.reduced-motion .viz[data-viz="lineup"] .lu__tile { transition: none; }
+
+/* the kit's plate padding is a % of the parent's width: make it a % of the picture itself */
+[data-theme="dark"] .viz[data-viz="lineup"] .kv-art--plate-auto,
+[data-theme="dark"] .viz[data-viz="lineup"] .kv-art--plate-always { padding: calc(var(--kv-art, 100px) * 0.06); }

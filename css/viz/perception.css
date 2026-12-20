@@ -1,0 +1,148 @@
+/* css/viz/perception.css: Figure 6 (prostate removal only: no real frame here). Namespaced; tokens only. */
+.viz[data-viz="perception"] .pe { position: absolute; inset: 0; container-type: size; }
+.viz[data-viz="perception"] .pe__in { --pe-val: 58px; --pe-art: 64px; --pe-pic: 132px; --pe-name: 112px; --pe-gap: 8px; --pe-delta: 0px; --pe-top: 30px; position: absolute; inset: 0; }
+.viz[data-viz="perception"] .pe__body {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-75);
+  padding: 4px 6px 8px 2px;
+}
+.viz[data-viz="perception"] .pe__top { display: flex; align-items: flex-start; min-height: var(--pe-top); }
+.viz[data-viz="perception"] .pe__tl { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; min-height: 24px; }
+.viz[data-viz="perception"] .pe__prost { font-weight: var(--weight-bold); font-size: 15px; color: var(--text); }
+.viz[data-viz="perception"] .pe__unit { display: none; }
+.viz[data-viz="perception"] .pe__rulehost .kv-rule__label { left: auto; right: -2px; }
+.viz[data-viz="perception"] .pe__lc { font-family: var(--font-micro); font-size: 12px; letter-spacing: var(--tracking-micro); color: var(--text-muted); border: var(--border) solid var(--stroke-1); padding: 0 5px; line-height: 1.5; background: var(--surface-2); margin-left: 4px; font-weight: var(--weight-regular); }
+.viz[data-viz="perception"] .pe__lunit { display: inline; font-size: 13px; font-weight: var(--weight-medium); color: var(--text-muted); }
+
+/* the rule line spans every bar column */
+.viz[data-viz="perception"] .pe__rulehost {
+  position: absolute; top: calc(4px + var(--pe-top)); bottom: 8px;
+  left: calc(2px + 10px + var(--pe-pic) + 12px + var(--pe-name) + var(--pe-gap));
+  right: calc(6px + 10px + var(--pe-val));
+  pointer-events: none; z-index: 2;
+}
+
+.viz[data-viz="perception"] .pe__lane {
+  display: grid; grid-template-columns: var(--pe-pic) minmax(0, 1fr); column-gap: 12px; align-items: center;
+  padding: 8px 10px 9px;
+  border: var(--border) solid var(--stroke-1); background: var(--surface-1); box-shadow: 4px 4px 0 var(--stroke-1);
+  min-width: 0;
+}
+.viz[data-viz="perception"] .pe__lane[data-on="false"] { border-style: dashed; box-shadow: none; background: var(--surface-2); }
+.viz[data-viz="perception"] .pe__pics { position: relative; display: flex; align-items: center; gap: 4px; }
+.viz[data-viz="perception"] .pe__tick { display: inline-flex; line-height: 0; margin-left: 2px; }
+.viz[data-viz="perception"] .pe__main { display: grid; gap: 6px; min-width: 0; }
+.viz[data-viz="perception"] .pe__head { display: flex; align-items: center; min-height: 22px; }
+.viz[data-viz="perception"] .pe__lname { font-weight: var(--weight-bold); font-size: 15px; line-height: 1.2; color: var(--text); position: relative; z-index: 3; background: var(--surface-1); padding: 0 4px 0 0; }
+.viz[data-viz="perception"] .pe__lane[data-on="false"] .pe__lname { color: var(--text-muted); background: var(--surface-2); }
+
+.viz[data-viz="perception"] .pe__rows { display: grid; gap: 6px; }
+.viz[data-viz="perception"] .pe__row { display: grid; grid-template-columns: var(--pe-name) minmax(0, 1fr); grid-template-areas: "who track" "delta track"; column-gap: var(--pe-gap); row-gap: 3px; align-items: center; min-height: 40px; }
+.viz[data-viz="perception"] .pe__who { grid-area: who; display: grid; justify-items: start; min-width: 0; align-self: end; }
+.viz[data-viz="perception"] .pe__track { grid-area: track; --kv-bar-h: 26px; min-width: 0; }
+.viz[data-viz="perception"] .pe__delta { grid-area: delta; justify-self: start; align-self: start; }
+.viz[data-viz="perception"] .pe__name { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.2; font-weight: var(--weight-semibold); color: var(--text); white-space: nowrap; }
+.viz[data-viz="perception"] .pe__hue { flex: none; width: 10px; height: 10px; border: var(--border) solid var(--stroke-1); background: var(--surface-3); }
+.viz[data-viz="perception"] .pe__hue--a { background: var(--hue-a); }
+.viz[data-viz="perception"] .pe__hue--b { background: var(--hue-b); }
+.viz[data-viz="perception"] .pe__track .kv-bar { --kv-bar-font: 16px; }
+.viz[data-viz="perception"] .pe__track .kv-bar__fill { outline-offset: -2px; }
+/* the value label is a plate: the dashed rule line passes behind it with a clear margin */
+.viz[data-viz="perception"] .pe__track .kv-bar__val { padding: 0; }
+
+.viz[data-viz="perception"] .pe__delta { box-sizing: border-box; height: 22px; min-width: 78px; display: inline-flex; align-items: center; gap: 6px; padding: 0 7px 0 5px; border: var(--border) solid var(--stroke-1); background: var(--surface-1); font-size: 13px; line-height: 1; white-space: nowrap; }
+.viz[data-viz="perception"] .pe__dv { font-family: var(--font-num); font-weight: var(--weight-bold); font-size: 14px; font-variant-numeric: tabular-nums; }
+.viz[data-viz="perception"] .pe__tri { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; }
+.viz[data-viz="perception"] .pe__delta[data-dir="down"] { color: var(--danger); box-shadow: 2px 2px 0 var(--danger); }
+.viz[data-viz="perception"] .pe__delta[data-dir="down"] .pe__tri { border-top: 7px solid var(--danger); }
+.viz[data-viz="perception"] .pe__delta[data-dir="up"] { color: var(--fix); box-shadow: 2px 2px 0 var(--fix); }
+.viz[data-viz="perception"] .pe__delta[data-dir="up"] .pe__tri { border-bottom: 7px solid var(--fix); }
+
+/* narrow stages (phones): one picture per lane, name and delta on one line, bar below */
+@container (max-width: 420px) {
+  .viz[data-viz="perception"] .pe__in { --pe-pic: 78px; --pe-name: 0px; --pe-gap: 0px; --pe-top: 28px; }
+  .viz[data-viz="perception"] .pe__tl { display: none; }
+  .viz[data-viz="perception"] .pe__rulehost .kv-rule__label { right: calc(var(--pe-val) * -1); }
+  .viz[data-viz="perception"] .pe__lane { padding: 6px 4px 7px; column-gap: 6px; }
+  .viz[data-viz="perception"] .pe__rulehost { left: calc(2px + 4px + var(--pe-pic) + 6px); right: calc(6px + 4px + var(--pe-val)); }
+  .viz[data-viz="perception"] .pe__art--2nd { display: none; }
+  .viz[data-viz="perception"] .pe__lname { font-size: 13px; }
+  .viz[data-viz="perception"] .pe__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who delta" "track track"; row-gap: 2px; min-height: 34px; }
+  .viz[data-viz="perception"] .pe__who { align-self: center; }
+  .viz[data-viz="perception"] .pe__delta { justify-self: end; align-self: center; font-size: 12px; }
+  .viz[data-viz="perception"] .pe__who { min-height: 16px; }
+  .viz[data-viz="perception"] .pe__delta { height: 16px; width: 66px; justify-content: center; padding: 0; gap: 4px; }
+  .viz[data-viz="perception"] .pe__dv { font-size: 12px; }
+  .viz[data-viz="perception"] .pe__track { --kv-bar-h: 20px; }
+  .viz[data-viz="perception"] .pe__name { font-size: 12px; gap: 4px; }
+  .viz[data-viz="perception"] .pe__rows { gap: 4px; }
+}
+/* short stages */
+@container (max-width: 420px) and (max-height: 470px) {
+  .viz[data-viz="perception"] .pe__body { gap: 6px; }
+  .viz[data-viz="perception"] .pe__lane { padding-top: 5px; padding-bottom: 6px; }
+  .viz[data-viz="perception"] .pe__main { gap: 4px; }
+  .viz[data-viz="perception"] .pe__head { min-height: 20px; }
+  .viz[data-viz="perception"] .pe__rows { gap: 3px; }
+}
+/* very short phones (360 x 740): the rule label alone heads the chart; the unit joins lane 1's label */
+@container (max-width: 420px) and (max-height: 410px) {
+  .viz[data-viz="perception"] .pe__in { --pe-top: 28px; }
+  .viz[data-viz="perception"] .pe__tl { display: none; }
+  .viz[data-viz="perception"] .pe__body { gap: 4px; padding-bottom: 6px; }
+  .viz[data-viz="perception"] .pe__lane { padding-top: 4px; padding-bottom: 5px; }
+  .viz[data-viz="perception"] .pe__row { min-height: 0; row-gap: 1px; }
+  .viz[data-viz="perception"] .pe__rows { gap: 2px; }
+  .viz[data-viz="perception"] .pe__main { gap: 2px; }
+  .viz[data-viz="perception"] .pe__track { --kv-bar-h: 18px; }
+  .viz[data-viz="perception"] .pe__lunit { font-size: 12px; }
+}
+/* ---------- stage-sized layout (desktop and tablet stages): units from the stage ---------- */
+@container (min-width: 421px) {
+  .viz[data-viz="perception"] .pe__in {
+    --pe-art: max(64px, calc(var(--kv-u) * 15.5));
+    --pe-pic: calc(var(--pe-art) * 2 + 6px);
+    --pe-name: 0px;
+    --pe-gap: 0px;
+    --pe-p: calc(var(--kv-u) * 1.8);
+    --pe-g: calc(var(--kv-u) * 1.6);
+    --pe-top: calc(var(--kv-fs) * 2);
+    --pe-val: calc(var(--kv-fs-lg) * 2.75);
+  }
+  .viz[data-viz="perception"] .pe__body { display: grid; justify-content: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto repeat(3, minmax(0, 1fr)); gap: calc(var(--kv-u) * 1.4); padding: calc(var(--kv-u) * 0.8) 6px calc(var(--kv-u) * 1.2) 2px; }
+  .viz[data-viz="perception"] .pe__top { min-height: var(--pe-top); }
+  .viz[data-viz="perception"] .pe__prost { font-size: var(--kv-fs-lg); }
+  .viz[data-viz="perception"] .pe__lc { font-size: max(12px, var(--kv-fs-sm)); }
+  .viz[data-viz="perception"] .pe__rulehost { left: calc(2px + var(--pe-p) + var(--pe-pic) + var(--pe-g)); right: calc(6px + var(--pe-p) + var(--pe-val)); }
+  /* lane: [pictures over the lane title] [rows, each: name line over a wide bar] */
+  .viz[data-viz="perception"] .pe__lane { grid-template-columns: var(--pe-pic) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--pe-g); row-gap: calc(var(--kv-u) * 0.8); padding: calc(var(--kv-u) * 1.2) var(--pe-p); min-height: 0; align-content: center; align-items: center; }
+  .viz[data-viz="perception"] .pe__main { display: contents; }
+  .viz[data-viz="perception"] .pe__pics { grid-area: 1 / 1; gap: 6px; justify-content: center; }
+  .viz[data-viz="perception"] .pe__head { grid-area: 2 / 1; min-height: 0; justify-content: center; text-align: center; }
+  .viz[data-viz="perception"] .pe__rows { grid-area: 1 / 2 / 3 / 3; gap: calc(var(--kv-u) * 1.6); align-self: center; }
+  .viz[data-viz="perception"] .pe__tick { margin-left: 0; }
+  .viz[data-viz="perception"] .pe__lname { font-size: var(--kv-fs); line-height: 1.25; padding: 0; background: none; }
+  .viz[data-viz="perception"] .pe__lunit { font-size: var(--kv-fs-sm); }
+  .viz[data-viz="perception"] .pe__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who delta" "track track"; row-gap: calc(var(--kv-u) * 0.8); min-height: 0; align-items: center; }
+  .viz[data-viz="perception"] .pe__who { align-self: center; }
+  .viz[data-viz="perception"] .pe__delta { justify-self: end; align-self: center; }
+  .viz[data-viz="perception"] .pe__name { font-size: var(--kv-fs); }
+  .viz[data-viz="perception"] .pe__hue { width: var(--kv-fs-sm); height: var(--kv-fs-sm); }
+  .viz[data-viz="perception"] .pe__track { --kv-bar-h: calc(var(--kv-u) * 7.6); }
+  .viz[data-viz="perception"] .pe__track .kv-bar { --kv-bar-font: var(--kv-fs-lg); }
+  .viz[data-viz="perception"] .pe__delta { height: calc(var(--kv-fs) * 1.6); width: calc(var(--kv-fs) * 6.4); justify-content: center; font-size: var(--kv-fs-sm); }
+  .viz[data-viz="perception"] .pe__dv { font-size: var(--kv-fs); }
+}
+
+/* value labels ride a transform (no layout), so a growing bar never reflows anything */
+.viz[data-viz="perception"] .kv-bar { container-type: inline-size; }
+.viz[data-viz="perception"] .pe__track .kv-bar__val { left: 0; transform: translate(calc(100cqw + var(--space-75)), -50%); opacity: clamp(0, calc(var(--kv-p) * 40), 1); }
+/* the rule line stops at the track's right edge; the values live in a fixed column to its right */
+.viz[data-viz="perception"] .pe__track { margin-right: var(--pe-val); }
+
+/* a lane that has not come in yet is a ghost: dim picture and names, dashed empty bar slots (outline: no layout) */
+.viz[data-viz="perception"] .pe__pics { transition: opacity 0.4s; }
+.viz[data-viz="perception"] .pe__lane[data-on="false"] .pe__pics { opacity: 0.45; }
+.viz[data-viz="perception"] .pe__lane[data-on="false"] .pe__name { color: var(--text-muted); }
+.viz[data-viz="perception"] .pe__lane[data-on="false"] .pe__track { outline: var(--border) dashed var(--stroke-1); outline-offset: -2px; }
+.viz[data-viz="perception"] .pe__lane[data-on="false"] .kv-bar__val { visibility: hidden; }

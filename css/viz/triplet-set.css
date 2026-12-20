@@ -1,0 +1,181 @@
+/* css/viz/triplet-set.css: styles for js/viz/triplet-set.js, namespaced under
+   .viz[data-viz="triplet-set"]. Scene A (steps 1, 2): the real frame on top,
+   its three words (step 1) or its two actions (step 2) below. Scene B (step 3):
+   the set again, small, above two statistics cards. Everything is sized from
+   the stage units (--kv-u, --kv-fs*, kit) and fills the stage; the scenes are
+   stacked and cross-faded, so no box moves between steps. Tokens only. */
+.viz[data-viz="triplet-set"] .ts__scene {
+  --ts-u: var(--kv-u, 1cqmin);
+  --ts-pad: calc(var(--ts-u) * 2);
+  --ts-gap: calc(var(--ts-u) * 2);
+  --ts-conn: calc(var(--ts-u) * 6);
+  --ts-fh: calc((100cqh - var(--ts-conn) - 2 * var(--ts-pad) - var(--ts-gap)) / 2.3);
+  --ts-pic: calc(var(--ts-u) * 22);
+  --ts-pic2: calc(var(--ts-u) * 17);
+  --ts-cardpic: calc(var(--ts-u) * 30);
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.viz[data-viz="triplet-set"] .ts__a,
+.viz[data-viz="triplet-set"] .ts__b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  padding: var(--ts-pad);
+  min-height: 0;
+}
+.viz[data-viz="triplet-set"] .ts__a { grid-template-rows: var(--ts-fh) var(--ts-conn) minmax(0, 1fr); row-gap: 0; }
+.viz[data-viz="triplet-set"] .ts__b { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--ts-gap); }
+
+/* ---------- the real frame (never covered) ---------- */
+.viz[data-viz="triplet-set"] .ts__frame { justify-self: center; align-self: center; width: min(100%, calc(var(--ts-fh) * 16 / 9)); min-width: 0; }
+
+/* "written down as": a label between two dashed rules */
+.viz[data-viz="triplet-set"] .ts__conn { display: flex; align-items: center; gap: var(--ts-gap); color: var(--text-muted); font-size: var(--kv-fs-sm, 12px); }
+.viz[data-viz="triplet-set"] .ts__conn::before,
+.viz[data-viz="triplet-set"] .ts__conn::after { content: ""; flex: 1; border-top: var(--border) dashed var(--stroke-2); }
+
+/* ---------- chips: separate cells sitting in the module's own grids ---------- */
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip { display: contents; }
+.viz[data-viz="triplet-set"] .ts__chip .kv-trip__mark { display: none; }
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: inset 0 3px 0 var(--kv-stripe), 3px 3px 0 var(--stroke-1);
+  padding: calc(var(--ts-u) * 2) calc(var(--ts-u) * 1.4) calc(var(--ts-u) * 1.4);
+}
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__cell + .kv-trip__cell { margin-left: -2px; }
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__word { font-size: calc(var(--kv-fs, 14px) * 1.2); line-height: 1.2; overflow: visible; text-overflow: clip; }
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__part { font-size: var(--kv-fs-sm, 12px); }
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip--sm .kv-trip__word { font-size: var(--kv-fs-sm, 12px); }
+.viz[data-viz="triplet-set"] .ts__chip.kv-trip--sm .kv-trip__cell { padding: calc(var(--ts-u) * 1.2) calc(var(--ts-u) * 1.6) calc(var(--ts-u) * 0.8); }
+
+/* ---------- lower half of scene A: both steps fill the same cell ---------- */
+.viz[data-viz="triplet-set"] .ts__lower { display: grid; min-height: 0; }
+.viz[data-viz="triplet-set"] .ts__lower > * { grid-area: 1 / 1; min-height: 0; }
+.viz[data-viz="triplet-set"] .ts__pic { display: block; width: var(--ts-pic); justify-self: center; align-self: center; }
+.viz[data-viz="triplet-set"] .ts__art { width: 100%; }
+
+/* step 1: picture row, cell row, gloss row; three equal columns */
+.viz[data-viz="triplet-set"] .ts__s1 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  column-gap: 0;
+  row-gap: calc(var(--ts-u) * 1.6);
+  align-items: center;
+  padding: 0 calc(var(--ts-u) * 1);
+}
+.viz[data-viz="triplet-set"] .ts__s1 .ts__pic--l { grid-column: 1; grid-row: 1; }
+.viz[data-viz="triplet-set"] .ts__s1 .ts__pic--r { grid-column: 3; grid-row: 1; }
+.viz[data-viz="triplet-set"] .ts__s1 .kv-trip__cell { grid-row: 2; align-self: stretch; }
+.viz[data-viz="triplet-set"] .ts__s1 .kv-trip__cell[data-part="tool"] { grid-column: 1; }
+.viz[data-viz="triplet-set"] .ts__s1 .kv-trip__cell[data-part="verb"] { grid-column: 2; }
+.viz[data-viz="triplet-set"] .ts__s1 .kv-trip__cell[data-part="target"] { grid-column: 3; }
+.viz[data-viz="triplet-set"] .ts__gloss {
+  grid-row: 3;
+  position: relative;
+  text-align: center;
+  font-size: var(--kv-fs, 14px);
+  line-height: 1.25;
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+  padding-top: calc(var(--ts-u) * 2);
+}
+.viz[data-viz="triplet-set"] .ts__gloss[data-part="tool"] { grid-column: 1; }
+.viz[data-viz="triplet-set"] .ts__gloss[data-part="verb"] { grid-column: 2; }
+.viz[data-viz="triplet-set"] .ts__gloss[data-part="target"] { grid-column: 3; }
+.viz[data-viz="triplet-set"] .ts__gloss::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  width: 2px;
+  height: calc(var(--ts-u) * 1.6);
+  background: var(--stroke-1);
+}
+
+/* step 2: one dashed set, two actions, each with its pictures */
+.viz[data-viz="triplet-set"] .ts__s2 {
+  display: grid;
+  grid-template-columns: var(--ts-pic2) repeat(3, minmax(0, 1fr)) var(--ts-pic2);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0;
+  row-gap: calc(var(--ts-u) * 1.4);
+  padding: calc(var(--ts-u) * 1.6) calc(var(--ts-u) * 2);
+  border: var(--border) dashed var(--stroke-1);
+}
+.viz[data-viz="triplet-set"] .ts__s2 .ts__setlab { grid-column: 1 / -1; grid-row: 1; color: var(--text-muted); font-size: var(--kv-fs-sm, 12px); }
+.viz[data-viz="triplet-set"] .ts__s2 .ts__pic { width: var(--ts-pic2); }
+.viz[data-viz="triplet-set"] .ts__s2 .ts__pic--l1 { grid-column: 1; grid-row: 2; }
+.viz[data-viz="triplet-set"] .ts__s2 .ts__pic--r1 { grid-column: 5; grid-row: 2; }
+.viz[data-viz="triplet-set"] .ts__s2 .ts__pic--l2 { grid-column: 1; grid-row: 3; }
+.viz[data-viz="triplet-set"] .ts__s2 .ts__c2a .kv-trip__cell { grid-row: 2; }
+.viz[data-viz="triplet-set"] .ts__s2 .ts__c2b .kv-trip__cell { grid-row: 3; }
+.viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell { align-self: center; margin-left: 0; }
+.viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell + .kv-trip__cell { margin-left: -2px; }
+.viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell[data-part="tool"] { grid-column: 2; }
+.viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell[data-part="verb"] { grid-column: 3; }
+.viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell[data-part="target"] { grid-column: 4; }
+
+/* ---------- scene B: the set (small) and two statistics cards ---------- */
+.viz[data-viz="triplet-set"] .ts__mini { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--ts-u) * 1.2) calc(var(--ts-u) * 2.4); padding: calc(var(--ts-u) * 1.2) calc(var(--ts-u) * 2); border: var(--border) dashed var(--stroke-1); }
+.viz[data-viz="triplet-set"] .ts__mini .ts__setlab { color: var(--text-muted); font-size: var(--kv-fs-sm, 12px); }
+.viz[data-viz="triplet-set"] .ts__minichips { display: flex; flex-wrap: wrap; gap: calc(var(--ts-u) * 1.2) calc(var(--ts-u) * 2.4); align-items: center; }
+.viz[data-viz="triplet-set"] .ts__minichips .ts__chip.kv-trip { display: inline-flex; }
+.viz[data-viz="triplet-set"] .ts__card {
+  --kv-bar-h: calc(var(--ts-u) * 3.6);
+  display: grid;
+  grid-template-columns: var(--ts-cardpic) minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(var(--ts-u) * 2.4);
+  padding: calc(var(--ts-u) * 1.8) calc(var(--ts-u) * 2.4);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-2);
+  box-shadow: 3px 3px 0 var(--stroke-1);
+  min-width: 0;
+  min-height: 0;
+}
+.viz[data-viz="triplet-set"] .ts__cardpic { display: block; width: var(--ts-cardpic); align-self: center; }
+.viz[data-viz="triplet-set"] .ts__body { display: grid; row-gap: calc(var(--ts-u) * 1.4); min-width: 0; align-self: stretch; align-content: space-between; }
+.viz[data-viz="triplet-set"] .ts__head { display: flex; align-items: baseline; gap: var(--space-75); }
+.viz[data-viz="triplet-set"] .ts__pname { font-size: var(--kv-fs, 14px); line-height: 1.2; font-weight: var(--weight-bold); color: var(--text); }
+.viz[data-viz="triplet-set"] .ts__pcode { color: var(--text-faint); font-size: var(--kv-fs-sm, 12px); }
+.viz[data-viz="triplet-set"] .ts__main { display: flex; align-items: baseline; gap: calc(var(--ts-u) * 2); min-width: 0; }
+.viz[data-viz="triplet-set"] .ts__val { flex: none; width: 5.6ch; text-align: right; font-variant-numeric: tabular-nums; font-size: calc(var(--kv-fs, 14px) * 3.9); line-height: 1; color: var(--accent-text); }
+.viz[data-viz="triplet-set"] .ts__lead { font-size: var(--kv-fs, 14px); line-height: 1.3; color: var(--text-muted); min-width: 0; }
+.viz[data-viz="triplet-set"] .ts__facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; font-size: var(--kv-fs, 14px); line-height: 1.3; color: var(--text-muted); }
+.viz[data-viz="triplet-set"] .ts__facts .kv-num { font-variant-numeric: tabular-nums; font-size: calc(var(--kv-fs, 14px) * 1.15); color: var(--text); }
+.viz[data-viz="triplet-set"] .ts__facts .kv-num:first-child { display: inline-block; min-width: 4ch; text-align: left; }
+.viz[data-viz="triplet-set"] .ts__sep { margin: 0 6px; color: var(--text-faint); }
+
+/* ---------- narrow stages (phones) ---------- */
+@container (max-width: 430px) {
+  .viz[data-viz="triplet-set"] .ts__scene { --ts-fh: calc(100cqh * 0.21); --ts-pic: 72px; --ts-pic2: 72px; --ts-cardpic: 72px; --ts-pad: 8px; --ts-gap: 8px; --ts-conn: 22px; }
+  .viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__cell { padding: 6px 3px 5px; }
+  .viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__word { font-size: 13px; letter-spacing: -0.01em; }
+  .viz[data-viz="triplet-set"] .ts__chip.kv-trip--md .kv-trip__part { font-size: 12px; }
+  .viz[data-viz="triplet-set"] .ts__gloss { font-size: 12px; }
+  .viz[data-viz="triplet-set"] .ts__s2 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto auto auto; padding: 6px; row-gap: 4px; }
+  .viz[data-viz="triplet-set"] .ts__s2 .ts__pic--l1 { grid-column: 1; grid-row: 2; }
+  .viz[data-viz="triplet-set"] .ts__s2 .ts__pic--r1 { grid-column: 3; grid-row: 2; }
+  .viz[data-viz="triplet-set"] .ts__s2 .ts__c2a .kv-trip__cell { grid-row: 3; }
+  .viz[data-viz="triplet-set"] .ts__s2 .ts__pic--l2 { grid-column: 1; grid-row: 4; }
+  .viz[data-viz="triplet-set"] .ts__s2 .ts__c2b .kv-trip__cell { grid-row: 5; }
+  .viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell[data-part="tool"] { grid-column: 1; }
+  .viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell[data-part="verb"] { grid-column: 2; }
+  .viz[data-viz="triplet-set"] .ts__s2 .kv-trip__cell[data-part="target"] { grid-column: 3; }
+  .viz[data-viz="triplet-set"] .ts__s2 .ts__pic { width: 64px; }
+  .viz[data-viz="triplet-set"] .ts__card { grid-template-columns: minmax(0, 1fr); }
+  .viz[data-viz="triplet-set"] .ts__cardpic { display: none; }
+  .viz[data-viz="triplet-set"] .ts__val { font-size: 30px; }
+  .viz[data-viz="triplet-set"] .ts__lead, .viz[data-viz="triplet-set"] .ts__facts { font-size: 13px; }
+}

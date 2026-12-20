@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme-default="light">
+<head>
+  <!--
+    STABench project page. Visible copy lives in js/strings/en.js and zh.js;
+    the English text is repeated here so crawlers and no-JS readers get real
+    text. Served at https://vios-s.github.io/STABench/ (GitHub Pages, branch
+    project-page); the canonical URL below, 404.html and sitemap.xml use it.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STABench | Benchmarking vision-language models for surgical action anticipation</title>
+  <meta name="description" content="STABench tests whether AI models that read images and text can name a surgeon’s next actions. 15 models, 7,120 questions from two kinds of operation: none clearly beat the simple rule ‘repeat the last step’.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Feng Chen, Konstantinos Vilouras, Justicia Kyeremeh, Yuyang Xue, Analía Cabello Cano, Madhav Agarwal, Junyu Yan, Steven McDonagh, Yonghang Jiang, Danial Kahani, Patricia Connolly, Asimina Kazakidi, Xichun Luo, Grant D. Stewart, Wenmiao Shu, Sotirios A. Tsaftaris">
+  <meta name="theme-color" content="#eef1ea">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://vios-s.github.io/STABench/">
+  <link rel="alternate" hreflang="en" href="https://vios-s.github.io/STABench/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://vios-s.github.io/STABench/?lang=zh">
+  <link rel="alternate" hreflang="x-default" href="https://vios-s.github.io/STABench/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STABench">
+  <meta property="og:url" content="https://vios-s.github.io/STABench/">
+  <meta property="og:title" content="STABench: can AI tell what a surgeon will do next?">
+  <meta property="og:description" content="STABench tests whether AI models that read images and text can name a surgeon’s next actions. 15 models, 7,120 questions from two kinds of operation: none clearly beat the simple rule ‘repeat the last step’.">
+  <meta property="og:image" content="https://vios-s.github.io/STABench/assets/img/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="STABench: the headline “Can AI tell what a surgeon will do next?” beside a pixel-art robot, with the line “15 vision-language models · 7,120 examples · arXiv 2612.24762”">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="STABench: can AI tell what a surgeon will do next?">
+  <meta name="twitter:description" content="STABench tests whether AI models that read images and text can name a surgeon’s next actions. 15 models, 7,120 questions from two kinds of operation: none clearly beat the simple rule ‘repeat the last step’.">
+  <meta name="twitter:image" content="https://vios-s.github.io/STABench/assets/img/og.png">
+  <meta name="twitter:image:alt" content="STABench: the headline “Can AI tell what a surgeon will do next?” beside a pixel-art robot, with the line “15 vision-language models · 7,120 examples · arXiv 2612.24762”">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Silkscreen-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/PixelifySans-Variable.ttf" as="font" type="font/ttf" crossorigin>
+
+  <!-- Structured data: only the 16 real authors are authors. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://vios-s.github.io/STABench/",
+  "url": "https://vios-s.github.io/STABench/",
+  "name": "STABench | Benchmarking vision-language models for surgical action anticipation",
+  "description": "STABench tests whether AI models that read images and text can name a surgeon’s next actions. 15 models, 7,120 questions from two kinds of operation: none clearly beat the simple rule ‘repeat the last step’.",
+  "inLanguage": ["en", "zh-Hans"],
+  "mainEntity": {
+    "@type": "ScholarlyArticle",
+    "name": "Benchmarking vision-language models for surgical action anticipation",
+    "headline": "Benchmarking vision-language models for surgical action anticipation",
+    "alternateName": "STABench",
+    "description": "A benchmark that asks vision-language models to predict the complete set of concurrent actions in the next surgical segment from preceding video frames and workflow history: 7,120 examples from laparoscopic cholecystectomy and robot-assisted radical prostatectomy, 15 models, compared with simple rule-based predictors.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-15",
+    "identifier": "arXiv:2612.24762",
+    "url": "https://arxiv.org/abs/2612.24762",
+    "sameAs": ["https://arxiv.org/abs/2612.24762", "https://github.com/vios-s/STABench"],
+    "keywords": ["benchmarking", "surgical action anticipation", "surgical video analysis", "vision-language models"],
+    "encoding": {
+      "@type": "MediaObject",
+      "encodingFormat": "application/pdf",
+      "contentUrl": "https://arxiv.org/pdf/2612.24762",
+      "name": "Benchmarking vision-language models for surgical action anticipation (PDF)"
+    },
+    "author": [
+      { "@type": "Person", "name": "Feng Chen", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Konstantinos Vilouras", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Justicia Kyeremeh", "affiliation": { "@type": "Organization", "name": "Department of Surgery, University of Cambridge" } },
+      { "@type": "Person", "name": "Yuyang Xue", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Analía Cabello Cano", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Madhav Agarwal", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Junyu Yan", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Steven McDonagh", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } },
+      { "@type": "Person", "name": "Yonghang Jiang", "affiliation": { "@type": "Organization", "name": "Centre for Precision Manufacturing, University of Strathclyde" } },
+      { "@type": "Person", "name": "Danial Kahani", "affiliation": { "@type": "Organization", "name": "Department of Biomedical Engineering, University of Strathclyde" } },
+      { "@type": "Person", "name": "Patricia Connolly", "affiliation": { "@type": "Organization", "name": "Department of Biomedical Engineering, University of Strathclyde" } },
+      { "@type": "Person", "name": "Asimina Kazakidi", "affiliation": { "@type": "Organization", "name": "Department of Biomedical Engineering, University of Strathclyde" } },
+      { "@type": "Person", "name": "Xichun Luo", "affiliation": { "@type": "Organization", "name": "Centre for Precision Manufacturing, University of Strathclyde" } },
+      { "@type": "Person", "name": "Grant D. Stewart", "affiliation": { "@type": "Organization", "name": "Department of Surgery, University of Cambridge" } },
+      { "@type": "Person", "name": "Wenmiao Shu", "affiliation": { "@type": "Organization", "name": "Department of Biomedical Engineering, University of Strathclyde" } },
+      { "@type": "Person", "name": "Sotirios A. Tsaftaris", "affiliation": { "@type": "Organization", "name": "School of Engineering, University of Edinburgh" } }
+    ],
+    "citation": [
+      { "@type": "CreativeWork", "name": "Nwoye, C. I. et al. Rendezvous: Attention mechanisms for the recognition of surgical action triplets in endoscopic videos. Medical Image Analysis 78, 102433 (2022)." },
+      { "@type": "CreativeWork", "name": "Chen, Y. et al. ProstaTD: Bridging surgical triplet from classification to fully supervised detection. The Fourteenth International Conference on Learning Representations (2026)." }
+    ]
+  }
+}
+  </script>
+
+  <script>
+    /* Runs before first paint: mark JS, pick the language early, decide deck
+       or flow mode, honour ?rm=0|1, ?mode=deck|flow and the theme
+       (?theme=light|dark, then the stored choice, then data-theme-default).
+       Storage keys carry a per-site prefix (data-site, else this page's
+       directory); js/store.js reads the prefix written here. */
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search), lang = q.get('lang');
+      var sp = (d.getAttribute('data-site') || location.pathname.replace(/[^/]*$/, '')) + ':';
+      d.setAttribute('data-store-prefix', sp);
+      var lock = d.hasAttribute('data-theme-lock');
+      var theme = lock ? null : q.get('theme'), def = d.getAttribute('data-theme-default') || 'light';
+      try { if (!lock && theme !== 'light' && theme !== 'dark') theme = localStorage.getItem(sp + 'theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = def === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : (def === 'dark' ? 'dark' : 'light');
+      d.setAttribute('data-theme', theme);
+      /* keep in step with --bg in css/tokens.css (js/theme.js re-reads it) */
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', theme === 'light' ? '#eef1ea' : '#10151b');
+      try { if (lang !== 'en' && lang !== 'zh') lang = localStorage.getItem(sp + 'lang'); } catch (e) {}
+      d.classList.remove('no-js'); d.classList.add('js');
+      if (lang === 'zh') { d.lang = 'zh-Hans'; d.classList.add('i18n-pending'); }
+      var rm = q.get('rm');
+      /* Motion is ON by default, whatever the OS setting: the animations
+         carry the explanation. ?rm=1 or the stored choice reduces it; ?rm=0
+         clears the choice. */
+      var stored = null;
+      try { if (rm === '0') localStorage.removeItem(sp + 'motion'); stored = localStorage.getItem(sp + 'motion'); } catch (e) {}
+      if (rm === '1' || (rm !== '0' && stored === 'reduced')) d.classList.add('reduced-motion');
+      else if (stored === null && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion-hint');
+      var mode = q.get('mode');
+      if (mode !== 'deck' && mode !== 'flow') mode = (innerWidth >= 768 && innerHeight >= 560) ? 'deck' : 'flow';
+      d.classList.add(mode === 'deck' ? 'is-deck' : 'is-flow');
+      /* If main.js never boots, fall back to the plain scrolling document */
+      setTimeout(function () { if (!d.classList.contains('booted')) { d.classList.remove('is-deck', 'i18n-pending'); d.classList.add('is-flow', 'no-boot'); } }, 3000);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <!-- Shared diagram kit, then one stylesheet per viz module -->
+  <link rel="stylesheet" href="css/viz/kit.css">
+  <link rel="stylesheet" href="css/viz/hero-timeline.css">
+  <link rel="stylesheet" href="css/viz/why-next.css">
+  <link rel="stylesheet" href="css/viz/triplet-set.css">
+  <link rel="stylesheet" href="css/viz/pipeline.css">
+  <link rel="stylesheet" href="css/viz/lineup.css">
+  <link rel="stylesheet" href="css/viz/scoring.css">
+  <link rel="stylesheet" href="css/viz/leaderboard.css">
+  <link rel="stylesheet" href="css/viz/risk.css">
+  <link rel="stylesheet" href="css/viz/history.css">
+  <link rel="stylesheet" href="css/viz/perception.css">
+  <link rel="stylesheet" href="css/viz/improve.css">
+
+  <!-- GSAP core and Observer (UMD builds, fetched by tools/fetch-deps.py) -->
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/Observer.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link button-sm micro" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- ================= Navigation ================= -->
+  <header class="site-nav" data-nav>
+    <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Primary">
+      <a class="nav__brand" href="#top" data-i18n-attr="aria-label:nav.home" aria-label="STABench, back to top">
+        <img class="mark mark--img" src="assets/img/px/robot-64.webp" srcset="assets/img/px/robot-64.webp 64w, assets/img/px/robot-128.webp 128w" sizes="30px" width="30" height="30" alt="" decoding="sync" fetchpriority="high">
+        <span class="wordmark" lang="en">STABench<span class="wordmark__cursor" aria-hidden="true"></span></span>
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a class="nav__link" href="#top" data-nav-link="top" data-i18n="nav.top">Overview</a></li>
+        <li><a class="nav__link" href="#why" data-nav-link="test" data-i18n="nav.test">The test</a></li>
+        <li><a class="nav__link" href="#results" data-nav-link="findings" data-i18n="nav.findings">Findings</a></li>
+        <li><a class="nav__link" href="#next" data-nav-link="next" data-i18n="nav.next">What next</a></li>
+        <li><a class="nav__link" href="#team" data-nav-link="team" data-i18n="nav.team">Team</a></li>
+      </ul>
+      <div class="nav__actions">
+        <button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false" data-i18n-attr="aria-label:motion.reduce;title:motion.reduce" aria-label="Reduce motion" title="Reduce motion">
+          <span class="motion-toggle__icon motion-toggle__icon--pause" data-sprite="pause" data-sprite-size="16" aria-hidden="true"></span>
+          <span class="motion-toggle__icon motion-toggle__icon--play" data-sprite="play" data-sprite-size="16" aria-hidden="true"></span>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" data-i18n-attr="aria-label:theme.light;title:theme.light" aria-label="Light theme" title="Light theme">
+          <span class="theme-toggle__icon theme-toggle__icon--sun" data-sprite="sun" data-sprite-size="16" aria-hidden="true"></span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" data-sprite="moon" data-sprite-size="16" aria-hidden="true"></span>
+        </button>
+        <button class="lang-toggle" type="button" data-lang-toggle data-i18n-attr="aria-label:nav.langLabel" aria-label="Language: English. Switch to Simplified Chinese">
+          <span data-lang-opt="en" lang="en">EN</span><span class="lang-toggle__sep" aria-hidden="true" data-contrast="by-design">/</span><span data-lang-opt="zh" lang="zh-Hans">中文</span>
+        </button>
+        <a class="btn btn--primary nav__cta button-sm" href="https://arxiv.org/abs/2612.24762" target="_blank" rel="noopener" data-i18n-attr="aria-label:cta.paperAria" aria-label="Read the paper on arXiv (opens in a new tab)">
+          <span data-i18n="cta.paper">Read the paper</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle aria-label="Open menu">
+          <span class="nav__toggle-line" aria-hidden="true"></span>
+          <span class="nav__toggle-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" data-menu inert aria-hidden="true">
+    <div class="mobile-menu__inner container">
+      <ul class="mobile-menu__links" role="list">
+        <li><a class="mobile-menu__link heading-5" href="#top" data-nav-link="top" data-i18n="nav.top">Overview</a></li>
+        <li><a class="mobile-menu__link heading-5" href="#why" data-nav-link="test" data-i18n="nav.test">The test</a></li>
+        <li><a class="mobile-menu__link heading-5" href="#results" data-nav-link="findings" data-i18n="nav.findings">Findings</a></li>
+        <li><a class="mobile-menu__link heading-5" href="#next" data-nav-link="next" data-i18n="nav.next">What next</a></li>
+        <li><a class="mobile-menu__link heading-5" href="#team" data-nav-link="team" data-i18n="nav.team">Team</a></li>
+      </ul>
+      <div class="mobile-menu__foot">
+        <button class="motion-toggle motion-toggle--labelled" type="button" data-motion-toggle aria-pressed="false">
+          <span class="motion-toggle__icon motion-toggle__icon--pause" data-sprite="pause" data-sprite-size="16" aria-hidden="true"></span>
+          <span class="motion-toggle__icon motion-toggle__icon--play" data-sprite="play" data-sprite-size="16" aria-hidden="true"></span>
+          <span class="micro motion-toggle__text" data-i18n="motion.reduce">Reduce motion</span>
+        </button>
+        <button class="theme-toggle theme-toggle--labelled" type="button" data-theme-toggle aria-pressed="false">
+          <span class="theme-toggle__icon theme-toggle__icon--sun" data-sprite="sun" data-sprite-size="16" aria-hidden="true"></span>
+          <span class="theme-toggle__icon theme-toggle__icon--moon" data-sprite="moon" data-sprite-size="16" aria-hidden="true"></span>
+          <span class="micro theme-toggle__text" data-i18n="theme.light">Light theme</span>
+        </button>
+        <a class="btn btn--primary button-md" href="https://arxiv.org/abs/2612.24762" target="_blank" rel="noopener" data-i18n-attr="aria-label:cta.paperAria" aria-label="Read the paper on arXiv (opens in a new tab)">
+          <span class="btn__icon" data-sprite="paper" data-sprite-size="16" aria-hidden="true"></span><span data-i18n="cta.paper">Read the paper</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Progress rail and step indicator (deck mode only; built by js/deck.js) -->
+  <nav class="rail" data-rail data-i18n-attr="aria-label:rail.label" aria-label="Panels" hidden>
+    <ol class="rail__list" role="list" data-rail-list></ol>
+    <p class="rail__now micro" aria-live="polite"><span class="rail__name" data-rail-name></span><span class="rail__step keep-px" data-rail-step></span></p>
+  </nav>
+
+  <main id="main" class="deck" data-deck tabindex="-1">
+
+    <!-- 01 ================= Hero: text left, timeline right ================= -->
+    <section id="top" class="panel panel--hero" data-panel data-nav-group="top" data-name-key="panel.top" aria-labelledby="hero-title">
+      <div class="panel__inner container">
+        <div class="hero__text">
+          <p class="hero__wordmark wordmark" lang="en" data-enter>STABench<span class="wordmark__cursor" aria-hidden="true"></span></p>
+          <div class="section-label micro hero__eyebrow" data-enter><span class="eyebrow" data-i18n="hero.eyebrow">arXiv 2612.24762 · December 2026</span></div>
+          <h1 id="hero-title" class="hero__title display-1" data-enter data-panel-title data-i18n-html="hero.title">Can AI tell what a surgeon will do <em class="accent">next</em>?</h1>
+          <p class="hero__sub body-7" data-enter data-i18n="hero.sub">STABench is a test for vision-language models (VLMs), AI that reads images and text. We asked 15 of them to name the next actions in an operation; none clearly beat the simple rule ‘repeat the last step’.</p>
+          <p class="hero__paper" data-enter><span class="hero__paper-label micro" data-i18n="hero.paperLabel">Paper</span><span class="hero__paper-title body-6" lang="en">Benchmarking vision-language models for surgical action anticipation</span></p>
+          <div class="hero__actions" data-enter>
+            <a class="btn btn--primary button-md" href="https://arxiv.org/abs/2612.24762" target="_blank" rel="noopener" data-i18n-attr="aria-label:cta.paperAria" aria-label="Read the paper on arXiv (opens in a new tab)">
+              <span class="btn__icon" data-sprite="paper" data-sprite-size="16" aria-hidden="true"></span><span data-i18n="cta.paper">Read the paper</span>
+            </a>
+            <a class="btn btn--ghost button-md" href="https://github.com/vios-s/STABench" target="_blank" rel="noopener" data-i18n-attr="aria-label:cta.codeAria" aria-label="Code and data on GitHub (opens in a new tab)">
+              <span class="btn__icon" data-sprite="code" data-sprite-size="16" aria-hidden="true"></span><span data-i18n="cta.code">Code and data</span>
+            </a>
+          </div>
+          <p class="hero__byline caption-2" data-enter data-i18n-html="hero.byline">Feng Chen, Konstantinos Vilouras, Justicia Kyeremeh, Yuyang Xue and <a href="#team">12 co-authors</a> · University of Edinburgh, University of Cambridge, University of Strathclyde</p>
+        </div>
+        <div class="hero__media panel__media">
+          <div class="viz" data-viz="hero-timeline"></div>
+          <p class="sr-only" data-i18n="hero.summary">Illustration: an operating theatre and the latest video frames from an operation, followed by a tile marked “next ?”. Every few seconds the question mark turns into an example action: grasper, retract, gallbladder.</p>
+        </div>
+      </div>
+      <a class="scroll-cue micro" href="#why">
+        <span class="scroll-cue__icon" data-sprite="down" data-sprite-size="16" aria-hidden="true"></span>
+        <span class="scroll-cue__deck" data-i18n="hero.hint">Scroll or press ↓</span>
+        <span class="scroll-cue__flow" data-i18n="hero.scroll">Scroll</span>
+      </a>
+    </section>
+
+    <!-- 02 ================= why: split ================= -->
+    <section id="why" class="panel panel--split" data-panel data-nav-group="test" data-name-key="panel.why" aria-labelledby="why-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="why.eyebrow">Why it matters</span></div>
+          <h2 id="why-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="why.heading">Knowing the next step lets the team <em class="accent">get ready</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="why.body">Most surgical AI describes what is happening now. An assistant that knows what comes next could help before it happens.</p>
+          <div class="infull" data-enter><p class="infull__label micro" data-i18n="common.inFull">In full</p><p class="infull__text body-6" data-i18n="why.full">Surgical action anticipation: predicting which actions are likely to occur next, from the preceding video and workflow.</p></div>
+          <p class="sr-only" data-i18n="why.summary">Illustration of the paper’s example from gallbladder removal. Now the surgeon is freeing the cystic duct. If clipping comes next, the scrub nurse could have the clip applier ready. If cutting comes next while no clip is on, an assistant could raise a warning.</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="why-next"></div></div>
+      </div>
+    </section>
+
+    <!-- 03 ================= triplet: split ================= -->
+    <section id="triplet" class="panel panel--split" data-panel data-nav-group="test" data-name-key="panel.triplet" aria-labelledby="triplet-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="triplet.eyebrow">The unit</span></div>
+          <h2 id="triplet-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="triplet.heading">Every action is three words: <em class="accent">tool, verb, target</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="triplet.body">Researchers call this an action triplet. Several tools work at once, so one moment of surgery is a set of triplets.</p>
+          <p class="sr-only" data-i18n="triplet.summary">An action is written as tool, verb and target, for example grasper, retract, gallbladder. With two tools at work, one moment is a set of two actions. In gallbladder removal 55.3% of answers contain more than one action (1.63 on average, at most 3); in prostate removal 91.3% (2.54 on average, at most 5).</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="triplet-set"></div></div>
+      </div>
+    </section>
+
+    <!-- 04 ================= task: wide (paper Fig. 1) ================= -->
+    <section id="task" class="panel panel--wide" data-panel data-nav-group="test" data-name-key="panel.task" aria-labelledby="task-title">
+      <div class="panel__inner container container--wide">
+        <header class="panel__head">
+          <div class="panel__head-main">
+            <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="task.eyebrow">The test</span></div>
+            <h2 id="task-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="task.heading">The test: read the past, <em class="accent">name the next step</em></h2>
+          </div>
+          <p class="body-3 text-muted panel__head-lede" data-enter data-i18n="task.body">Each question gives the model a short log of recent steps and the last few video frames. It must answer with the complete set of actions that comes next.</p>
+          <p class="sr-only" data-i18n="task.summary">Illustration of the test. An operation is a chain of steps on a timeline. The model receives the actions of the 4 most recent steps as text and the last 8 video frames (for gallbladder removal also the current phase), reads both, and must list every action of the next step, which is then compared with what the surgeon really did.</p>
+        </header>
+        <div class="panel__media"><div class="viz" data-viz="pipeline"></div></div>
+        <ul class="chips" role="list" data-show-on-last>
+          <li class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="task.chip1">8 frames</span></li>
+          <li class="chip"><span class="chip__dot" aria-hidden="true"></span><span data-i18n="task.chip2">4 past steps</span></li>
+          <li class="chip"><span class="chip__dot chip__dot--accent" aria-hidden="true"></span><span data-i18n="task.chip3">answer: up to 3 actions (LC) or 5 (RARP)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 ================= benchmark: split ================= -->
+    <section id="benchmark" class="panel panel--split" data-panel data-nav-group="test" data-name-key="panel.benchmark" aria-labelledby="benchmark-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="benchmark.eyebrow">What is inside</span></div>
+          <h2 id="benchmark-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="benchmark.heading">7,120 questions, 15 AI models, <em class="accent">3 simple rules</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="benchmark.body">The questions come from two public collections of operation videos. Simple rules that never look at the video set the bar to beat.</p>
+          <p class="sr-only" data-i18n="benchmark.summary">Gallbladder removal: 4,193 questions from 50 videos (CholecT50). Prostate removal: 2,927 questions from 21 videos (ProstaTD v2). 15 AI models: 5 commercial general-purpose, 6 open general-purpose, 4 open medical. 3 simple rules: Random, CopyLast (repeat the last step) and History-frequency.</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="lineup"></div></div>
+      </div>
+    </section>
+
+    <!-- 06 ================= scoring: split ================= -->
+    <section id="scoring" class="panel panel--split" data-panel data-nav-group="test" data-name-key="panel.scoring" aria-labelledby="scoring-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="scoring.eyebrow">Marking</span></div>
+          <h2 id="scoring-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="scoring.heading">Three ways to <em class="accent">mark an answer</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="scoring.body">An answer can be fully right, partly right or wrong. The main score gives partial credit for every correct action.</p>
+          <p class="sr-only" data-i18n="scoring.summary">Illustration of one worked example. The true next step is grasper retract gallbladder and hook dissect cystic duct; the answer is grasper retract gallbladder and hook dissect gallbladder. At least one action is right, so AnyHit counts it. The second action has the wrong target, so ExactAcc does not. MicroF1 gives partial credit: 0.5 for this example, on a scale from 0 to 1.</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="scoring"></div></div>
+      </div>
+    </section>
+
+    <!-- 07 ================= results: wide (Fig. 2) ================= -->
+    <section id="results" class="panel panel--wide" data-panel data-nav-group="findings" data-name-key="panel.results" aria-labelledby="results-title">
+      <div class="panel__inner container container--wide">
+        <header class="panel__head">
+          <div class="panel__head-main">
+            <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="results.eyebrow">Finding 1</span></div>
+            <h2 id="results-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="results.heading">No model beat <em class="accent">repeat the last step</em></h2>
+          </div>
+          <div class="panel__head-side" data-enter>
+            <p class="body-3 text-muted panel__head-lede" data-i18n="results.body">The best models tie with the rule within the margin of error; most fall well below it. They often get one action right but rarely the whole answer.</p>
+            <details class="infull infull--fold"><summary class="infull__label micro" data-i18n="common.inFull">In full</summary><p class="infull__text body-6" data-i18n="results.full">MicroF1 on LC / RARP: CopyLast 0.564 / 0.610; best VLM (Gemini 3.6 Flash) 0.550 / 0.598; GPT-5.6 Terra 0.600 on RARP. Differences from CopyLast are within the 95% bootstrap interval (Table S6).</p></details>
+          </div>
+          <p class="sr-only" data-i18n="results.summary">Scores (MicroF1, 0 to 1) for gallbladder removal: Random 0.018; the best of 15 AI models, Gemini 3.6 Flash, 0.550; the rule ‘repeat the last step’ 0.564; History-frequency 0.574. For prostate removal the rule scores 0.610, GPT-5.6 Terra 0.600 and Gemini 3.6 Flash 0.598. No model is above the rule. Gemini 3.6 Flash gets at least one action right in 72.9% and 81.8% of questions but the whole answer in only 21.7% and 21.5% (the rule: 23.6% and 20.4%).</p>
+        </header>
+        <div class="panel__media"><div class="viz" data-viz="leaderboard"></div></div>
+      </div>
+    </section>
+
+    <!-- 08 ================= risk: split (Fig. 3) ================= -->
+    <section id="risk" class="panel panel--split" data-panel data-nav-group="findings" data-name-key="panel.risk" aria-labelledby="risk-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="risk.eyebrow">Finding 2</span></div>
+          <h2 id="risk-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="risk.heading">Many mistakes involve <em class="accent">the riskiest actions</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="risk.body">A doctor sorted the actions of gallbladder removal by how dangerous a mistake would be. The models’ wrong guesses land on the dangerous ones more often than the rule’s do.</p>
+          <div class="infull" data-enter><p class="infull__label micro" data-i18n="common.inFull">In full</p><p class="infull__text body-6" data-i18n="risk.full">Tier A: irreversible actions on critical structures (12 triplet classes; 4.9% of the 6,829 true next triplets). Tier B: dissection or energy close to critical structures (13; 9.8%). Tier C: cutting or energy on non-target tissue (6; 1.0%). Low risk: all others (59; 84.3%).</p></div>
+          <p class="sr-only" data-i18n="risk.summary">In gallbladder removal, 4.9% of the true next actions are tier A (irreversible, on a critical structure) and 9.8% tier B. Among the wrong guesses of the rule ‘repeat the last step’, 8.7% are tier A and 12.8% tier B; 13 of 15 models have a larger high-risk share. Of 250 tier A actions about to begin, the rule foresaw 8.8% and GPT-5.6 Luna 34.8%, but when a model predicts a tier A action it is right at most 27.4% of the time.</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="risk"></div></div>
+      </div>
+    </section>
+
+    <!-- 09 ================= history: split (Fig. 4, 5) ================= -->
+    <section id="history" class="panel panel--split" data-panel data-nav-group="findings" data-name-key="panel.history" aria-labelledby="history-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="history.eyebrow">Finding 3</span></div>
+          <h2 id="history-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="history.heading">Models mostly <em class="accent">repeat the recent past</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="history.body">Most of what happens next has already happened in the last few steps, and that is what models get right. New actions are mostly missed.</p>
+          <p class="sr-only" data-i18n="history.summary">71% (gallbladder) and 78% (prostate) of the next actions already appear in the 4 logged steps. Gemini 3.6 Flash finds 71.1% and 68.0% of these repeats but only 15.2% and 8.1% of new actions. Without the log, scores collapse (InternVL3.5-8B 0.510 to 0.056; Qwen3.5-27B 0.500 to 0.125). Without the video little changes (InternVL3.5-8B 0.474), and Qwen3.5-27B even rises to 0.613.</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="history"></div></div>
+      </div>
+    </section>
+
+    <!-- 10 ================= perception: split (Fig. 6) ================= -->
+    <section id="perception" class="panel panel--split" data-panel data-nav-group="findings" data-name-key="panel.perception" aria-labelledby="perception-title">
+      <div class="panel__inner container">
+        <div class="panel__text">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="perception.eyebrow">Finding 4</span></div>
+          <h2 id="perception-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="perception.heading">The weak point is <em class="accent">seeing the video</em></h2>
+          <p class="body-7 text-muted" data-enter data-i18n="perception.body">We swapped the video frames for text. A model’s own description of the frames made it worse; a correct description made every model better.</p>
+          <p class="sr-only" data-i18n="perception.summary">On prostate removal, with 8 frames Qwen3.5-27B scores 0.500 and Gemini 3.6 Flash 0.598, below the rule’s 0.610. With the model’s own description of the frames they drop to 0.264 and 0.499. With a correct description of the actions in the frames they rise to 0.691 and 0.684, above the rule.</p>
+        </div>
+        <div class="panel__media"><div class="viz" data-viz="perception"></div></div>
+      </div>
+    </section>
+
+    <!-- 11 ================= improve: wide (Fig. 7) ================= -->
+    <section id="improve" class="panel panel--wide" data-panel data-nav-group="findings" data-name-key="panel.improve" aria-labelledby="improve-title">
+      <div class="panel__inner container container--wide">
+        <header class="panel__head">
+          <div class="panel__head-main">
+            <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="improve.eyebrow">What helps</span></div>
+            <h2 id="improve-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="improve.heading"><em class="accent">Training on surgery</em> helps most; thinking longer barely does</h2>
+          </div>
+          <p class="body-3 text-muted panel__head-lede" data-enter data-i18n="improve.body">We tried three ways to improve one open model, Qwen3.5-27B. Only extra training on surgical examples lifted it above both simple rules.</p>
+          <p class="sr-only" data-i18n="improve.summary">Qwen3.5-27B scores 0.482 (gallbladder) and 0.500 (prostate). Letting it reason step by step gives 0.501 and 0.408. Three worked examples in the prompt give at best 0.554 and 0.633. Extra training on surgical examples gives 0.647 and 0.684, above the rule’s 0.564 and 0.610, with the whole answer right in 35.0% and 32.1% of questions (the rule: 23.6% and 20.4%).</p>
+        </header>
+        <div class="panel__media"><div class="viz" data-viz="improve"></div></div>
+      </div>
+    </section>
+
+    <!-- 12 ================= next: stepper ================= -->
+    <section id="next" class="panel panel--stack panel--eval" data-panel data-nav-group="next" data-name-key="panel.next" aria-labelledby="next-title">
+      <div class="panel__inner container">
+        <header class="panel__head-stack">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="next.eyebrow">What next</span></div>
+          <h2 id="next-title" class="panel-title heading-3" data-enter data-panel-title data-i18n-html="next.heading">What reliable anticipation <em class="accent">still needs</em></h2>
+        </header>
+        <ol class="stages" role="list" data-stages data-enter>
+          <li class="stage" data-stage="0">
+            <span class="stage__art kv-art kv-art--plate-auto" style="--kv-art-ratio:1 / 1"><img class="kv-art__img" src="assets/img/px/320/eye.webp" srcset="assets/img/px/320/eye.webp 320w, assets/img/px/eye.webp 800w" sizes="152px" width="800" height="800" alt="" decoding="sync"></span>
+            <div class="stage__top"><span class="stage__num" aria-hidden="true">01</span></div>
+            <h3 class="stage__name heading-6" data-i18n="next.s1.name">See the operation accurately</h3>
+            <p class="stage__text body-6" data-i18n="next.s1.text">Models must recognise the ongoing actions in the video itself.</p>
+          </li>
+          <li class="stage" data-stage="1">
+            <span class="stage__art kv-art kv-art--plate-auto" style="--kv-art-ratio:1 / 1"><img class="kv-art__img" src="assets/img/px/320/route.webp" srcset="assets/img/px/320/route.webp 320w, assets/img/px/route.webp 800w" sizes="152px" width="800" height="800" alt="" decoding="sync"></span>
+            <div class="stage__top"><span class="stage__num" aria-hidden="true">02</span></div>
+            <h3 class="stage__name heading-6" data-i18n="next.s2.name">Know how each operation unfolds</h3>
+            <p class="stage__text body-6" data-i18n="next.s2.text">They need procedure knowledge, learned from more annotated surgical video, especially where the workflow changes.</p>
+          </li>
+          <li class="stage" data-stage="2">
+            <span class="stage__art kv-art kv-art--plate-auto" style="--kv-art-ratio:1 / 1"><img class="kv-art__img" src="assets/img/px/320/ruler.webp" srcset="assets/img/px/320/ruler.webp 320w, assets/img/px/ruler.webp 800w" sizes="152px" width="800" height="800" alt="" decoding="sync"></span>
+            <div class="stage__top"><span class="stage__num" aria-hidden="true">03</span></div>
+            <h3 class="stage__name heading-6" data-i18n="next.s3.name">Always compare with simple rules</h3>
+            <p class="stage__text body-6" data-i18n="next.s3.text">Report ‘repeat the last step’ beside every model, check clinical risk, and validate in prospective clinical studies before any use.</p>
+          </li>
+        </ol>
+        <p class="limits caption-2" data-enter><span class="limits__label micro" data-i18n="next.limitsLabel">Limits of this study</span><span data-i18n="next.limits">Two procedures, one public dataset each; one reference answer per question; evaluated offline.</span></p>
+      </div>
+    </section>
+
+    <!-- 13 ================= team: people, call to action, citation ================= -->
+    <section id="team" class="panel panel--collab" data-panel data-nav-group="team" data-name-key="panel.team" aria-labelledby="team-title">
+      <div class="panel__inner container">
+        <div class="collab__main">
+          <div class="section-label micro" data-enter><span class="eyebrow" data-i18n="team.eyebrow">The team</span></div>
+          <h2 id="team-title" class="panel-title heading-3" data-enter data-panel-title data-i18n="team.heading">Authors and affiliations</h2>
+          <ol class="affils" role="list" data-enter lang="en">
+            <li class="affil caption-2"><span class="affil__n" aria-hidden="true">1</span><span>School of Engineering, University of Edinburgh, Edinburgh, UK</span></li>
+            <li class="affil caption-2"><span class="affil__n" aria-hidden="true">2</span><span>Department of Surgery, University of Cambridge, Cambridge, UK</span></li>
+            <li class="affil caption-2"><span class="affil__n" aria-hidden="true">3</span><span>Centre for Precision Manufacturing, Department of Design, Manufacturing and Engineering Management, University of Strathclyde, Glasgow, UK</span></li>
+            <li class="affil caption-2"><span class="affil__n" aria-hidden="true">4</span><span>Department of Biomedical Engineering, Wolfson Centre, University of Strathclyde, Glasgow, UK</span></li>
+          </ol>
+          <p class="corr-legend caption-2" data-enter><span class="corr-mark" aria-hidden="true">*</span><span data-i18n="team.corr">Corresponding author</span></p>
+          <div class="collab__actions" data-enter>
+            <a class="btn btn--primary button-md" href="https://arxiv.org/abs/2612.24762" target="_blank" rel="noopener" data-i18n-attr="aria-label:cta.paperAria" aria-label="Read the paper on arXiv (opens in a new tab)">
+              <span class="btn__icon" data-sprite="paper" data-sprite-size="16" aria-hidden="true"></span><span data-i18n="cta.paper">Read the paper</span>
+            </a>
+            <a class="btn btn--ghost button-md" href="https://github.com/vios-s/STABench" target="_blank" rel="noopener" data-i18n-attr="aria-label:cta.codeAria" aria-label="Code and data on GitHub (opens in a new tab)">
+              <span class="btn__icon" data-sprite="code" data-sprite-size="16" aria-hidden="true"></span><span data-i18n="cta.code">Code and data</span>
+            </a>
+          </div>
+          <p class="ack caption-5" data-enter data-i18n="team.ack">This study was funded by the UK Research and Innovation (UKRI) Engineering and Physical Sciences Research Council (EPSRC) through Real-time Digital Twin Assisted Surgery (grant no. EP/X033686/1) and CHAI-EPSRC Causality in Healthcare AI Hub (grant no. EP/Y028856/1).</p>
+        </div>
+        <div class="collab__side">
+          <!-- 16 authors in paper order; photos from assets/team (docs/reference/team.md); initials for the five without one -->
+          <ul class="people" role="list" data-enter lang="en">
+            <li class="person"><img class="person__photo" src="assets/team/feng-chen.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://scholar.google.com/citations?user=17xsbxkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Feng Chen</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span><span class="corr-mark" aria-hidden="true">*</span><span class="sr-only" data-i18n="team.corr">Corresponding author</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/konstantinos-vilouras.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://scholar.google.com/citations?user=0PF9AkQAAAAJ&amp;hl=el&amp;oi=ao" target="_blank" rel="noopener">Konstantinos Vilouras</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+            <li class="person"><span class="person__photo person__initials" aria-hidden="true">JK</span><div class="person__body"><p class="person__name">Justicia Kyeremeh</p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>2</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/yuyang-xue.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://rasin.cyou" target="_blank" rel="noopener">Yuyang Xue</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/analia-cabello-cano.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://www.linkedin.com/in/anal%C3%ADa-cabello-cano-4278a7266/" target="_blank" rel="noopener">Analía Cabello Cano</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/madhav-agarwal.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://madhav1ag.github.io/" target="_blank" rel="noopener">Madhav Agarwal</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/junyu-yan.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://www.linkedin.com/in/junyu-yan-380922290/" target="_blank" rel="noopener">Junyu Yan</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/steven-mcdonagh.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://smcdonagh.github.io/" target="_blank" rel="noopener">Steven McDonagh</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+            <li class="person"><span class="person__photo person__initials" aria-hidden="true">YJ</span><div class="person__body"><p class="person__name">Yonghang Jiang</p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>3</span></p></div></li>
+            <li class="person"><span class="person__photo person__initials" aria-hidden="true">DK</span><div class="person__body"><p class="person__name"><a href="https://www.strath.ac.uk/staff/kahanidanialmr/" target="_blank" rel="noopener">Danial Kahani</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>4</span></p></div></li>
+            <li class="person"><span class="person__photo person__initials" aria-hidden="true">PC</span><div class="person__body"><p class="person__name"><a href="https://www.strath.ac.uk/staff/connollypatriciaprof/" target="_blank" rel="noopener">Patricia Connolly</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>4</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/asimina-kazakidi.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://www.strath.ac.uk/staff/kazakidiasiminadr/" target="_blank" rel="noopener">Asimina Kazakidi</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>4</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/xichun-luo.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://www.strath.ac.uk/staff/luoxichunprof/" target="_blank" rel="noopener">Xichun Luo</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>3</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/grant-d-stewart.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://www.medschl.cam.ac.uk/grant-d-stewart" target="_blank" rel="noopener">Grant D. Stewart</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>2</span></p></div></li>
+            <li class="person"><span class="person__photo person__initials" aria-hidden="true">WS</span><div class="person__body"><p class="person__name"><a href="https://www.strath.ac.uk/staff/shuwillprof/" target="_blank" rel="noopener">Wenmiao Shu</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>4</span></p></div></li>
+            <li class="person"><img class="person__photo" src="assets/team/sotirios-a-tsaftaris.webp" width="52" height="52" loading="lazy" decoding="async" fetchpriority="low" alt=""><div class="person__body"><p class="person__name"><a href="https://scholar.google.co.uk/citations?user=jC1uFnYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Sotirios A. Tsaftaris</a></p><p class="person__aff"><span class="sr-only" data-i18n="team.affLabel">Affiliation</span><span>1</span></p></div></li>
+          </ul>
+          <div class="cite" data-enter>
+            <div class="cite__head">
+              <p class="cite__label micro" data-i18n="team.citeLabel">Cite this work</p>
+              <button class="btn cite__copy button-sm" type="button" data-copy="#cite-bib" data-i18n-attr="aria-label:team.copyAria" aria-label="Copy the citation">
+                <span class="btn__icon" data-sprite="copy" data-sprite-size="16" aria-hidden="true"></span><span data-copy-label data-i18n="team.copy">Copy</span>
+              </button>
+            </div>
+            <pre class="cite__code" id="cite-bib" lang="en">@article{chen2026stabench,
+  title={Benchmarking vision-language models for surgical action anticipation},
+  author={Chen, Feng and Vilouras, Konstantinos and Kyeremeh, Justicia and Xue, Yuyang and Cabello Cano, Analía and Agarwal, Madhav and Yan, Junyu and McDonagh, Steven and Jiang, Yonghang and Kahani, Danial and Connolly, Patricia and Kazakidi, Asimina and Luo, Xichun and Stewart, Grant D. and Shu, Wenmiao and Tsaftaris, Sotirios A.},
+  journal={arXiv preprint arXiv:2612.24762},
+  year={2026}
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 ================= references + footer ================= -->
+    <section id="references" class="panel panel--refs" data-panel data-nav-group="team" data-name-key="panel.references" aria-labelledby="references-title">
+      <div class="panel__inner container">
+        <div class="refs-wrap">
+          <div class="refs-head" data-enter>
+            <div class="section-label micro"><span class="eyebrow" data-i18n="refs.eyebrow">Sources</span></div>
+            <h2 id="references-title" class="panel-title heading-3" data-panel-title data-i18n="refs.heading">References</h2>
+          </div>
+          <ol class="refs" role="list" data-enter>
+            <li id="ref-1" class="ref body-6"><span class="ref__n" aria-hidden="true">1</span><span><span class="ref__kind micro" data-i18n="refs.k1">The paper</span><span lang="en">Chen, F. et al. Benchmarking vision-language models for surgical action anticipation. arXiv preprint arXiv:2612.24762 (2026). <a href="https://arxiv.org/abs/2612.24762" target="_blank" rel="noopener">arxiv.org/abs/2612.24762</a></span></span></li>
+            <li id="ref-2" class="ref body-6"><span class="ref__n" aria-hidden="true">2</span><span><span class="ref__kind micro" data-i18n="refs.k2">Gallbladder removal videos (CholecT50)</span><span lang="en">Nwoye, C. I. et al. Rendezvous: Attention mechanisms for the recognition of surgical action triplets in endoscopic videos. Medical Image Analysis 78, 102433 (2022).</span><span class="ref__credit caption-5" data-i18n="refs.frames">The video frames on this page come from CholecT50 (licence CC BY-NC-SA 4.0).</span></span></li>
+            <li id="ref-3" class="ref body-6"><span class="ref__n" aria-hidden="true">3</span><span><span class="ref__kind micro" data-i18n="refs.k3">Prostate removal videos (ProstaTD v2)</span><span lang="en">Chen, Y. et al. ProstaTD: Bridging surgical triplet from classification to fully supervised detection. The Fourteenth International Conference on Learning Representations (2026). <a href="https://openreview.net/forum?id=0NkXZ98BjJ" target="_blank" rel="noopener">openreview.net/forum?id=0NkXZ98BjJ</a></span></span></li>
+            <li id="ref-4" class="ref body-6"><span class="ref__n" aria-hidden="true">4</span><span><span class="ref__kind micro" data-i18n="refs.k4">Code and data</span><span lang="en">STABench repository: benchmark, prompts and evaluation code (code MIT; data CC BY-NC-SA 4.0). <a href="https://github.com/vios-s/STABench" target="_blank" rel="noopener">github.com/vios-s/STABench</a></span></span></li>
+          </ol>
+        </div>
+
+        <footer class="site-footer" data-enter>
+          <div class="site-footer__brand">
+            <img class="mark mark--img" src="assets/img/px/robot-64.webp" srcset="assets/img/px/robot-64.webp 64w, assets/img/px/robot-128.webp 128w" sizes="30px" width="30" height="30" alt="" decoding="sync" fetchpriority="high">
+            <div class="site-footer__text caption-5">
+              <p data-i18n-html="footer.line">STABench · <a class="link" href="https://vios.science" target="_blank" rel="noopener">VIOS lab</a>, School of Engineering, University of Edinburgh</p>
+              <p data-i18n="footer.funding">Funded by UKRI EPSRC (EP/X033686/1 and EP/Y028856/1).</p>
+            </div>
+          </div>
+          <div class="site-footer__links">
+            <button class="lang-toggle" type="button" data-lang-toggle data-i18n-attr="aria-label:nav.langLabel" aria-label="Language: English. Switch to Simplified Chinese">
+              <span data-lang-opt="en" lang="en">EN</span><span class="lang-toggle__sep" aria-hidden="true" data-contrast="by-design">/</span><span data-lang-opt="zh" lang="zh-Hans">中文</span>
+            </button>
+            <a class="link micro" href="#top" data-i18n="footer.top">Back to top</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

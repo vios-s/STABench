@@ -1,0 +1,282 @@
+/* css/viz/improve.css: styles for js/viz/improve.js, namespaced under
+   .viz[data-viz="improve"]. Tokens only (css/tokens.css); kit parts in css/viz/kit.css.
+   Deck: a shared label column and two group panels side by side, every row
+   aligned across the three columns. Flow (phones): the two groups stacked,
+   each row labelled above its bar. */
+
+.is-deck .viz[data-viz="improve"].kv {
+  grid-template-columns: minmax(0, 1fr) var(--im-cap, 240px);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: var(--space-300);
+}
+.viz[data-viz="improve"] .kv-cap { min-height: 0; align-self: start; padding: var(--space-50) 0 0 var(--space-200); border-left: var(--dotted); }
+.viz[data-viz="improve"] .kv-cap .viz-caption { max-width: none; gap: var(--space-75); }
+.viz[data-viz="improve"] .viz-caption__title { font-size: var(--text-xl); line-height: var(--leading-xl); letter-spacing: var(--tracking-title); }
+.viz[data-viz="improve"] .viz-caption__text { font-size: var(--text-base); line-height: 1.5; }
+.viz[data-viz="improve"] .kv-fig--frame { padding: 10px 14px 8px 12px; }
+html:not(.is-deck) .viz[data-viz="improve"] .kv-fig--frame { padding: var(--space-75) var(--space-100) var(--space-75); }
+
+.viz[data-viz="improve"] .im {
+  --im-label: 262px;
+  --im-pad: 30px;
+  --im-title: 24px;
+  --im-flag: 36px;
+  --im-ro: 60px;
+  --im-axis: 22px;
+  --kv-bar-h: 24px;
+  --kv-bar-font: 18px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--im-label) minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--space-200);
+}
+.viz[data-viz="improve"] .im__labcol,
+.viz[data-viz="improve"] .im__grp {
+  display: grid;
+  grid-template-rows: var(--im-title) var(--im-flag) minmax(0, 1fr) var(--im-ro) var(--im-axis);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---------- Titles ---------- */
+.viz[data-viz="improve"] .im__title { display: flex; align-items: flex-end; gap: var(--space-75); padding-bottom: 2px; }
+.viz[data-viz="improve"] .im__t-name { font-size: var(--text-xl); line-height: 1; font-weight: var(--weight-bold); letter-spacing: var(--tracking-title); color: var(--text); }
+.viz[data-viz="improve"] .im__title .kv-label { color: var(--accent-text); line-height: 1.2; }
+.viz[data-viz="improve"] .im__rulekey { display: none; }
+.viz[data-viz="improve"] .im__model { display: flex; align-items: flex-end; gap: var(--space-75); padding-bottom: 3px; font-size: 14px; line-height: 1.2; font-weight: var(--weight-semibold); color: var(--text-muted); }
+.viz[data-viz="improve"] .im__sw { flex: none; width: 14px; height: 14px; border: var(--border) solid var(--stroke-1); background: var(--hue-b); }
+
+/* ---------- Label column ---------- */
+.viz[data-viz="improve"] .im__labrows { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); padding: 2px 0; min-height: 0; }
+.viz[data-viz="improve"] .im__lab {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  column-gap: 5px;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 0 var(--space-75) 0 var(--space-75);
+  border-left: 4px solid transparent;
+  border-bottom: 2px dotted transparent;
+  font-size: 14.5px;
+  line-height: 1.25;
+  color: var(--text-faint);
+  transition: color 240ms steps(3), border-color 240ms steps(3);
+}
+.viz[data-viz="improve"] .im__lab-t { min-width: 0; }
+.viz[data-viz="improve"] .im__pic { flex: none; }
+.viz[data-viz="improve"] .im__lab[data-on="0"] .im__pic { opacity: 0.35; }
+.viz[data-viz="improve"] .im__lab-main { font-weight: var(--weight-semibold); }
+.viz[data-viz="improve"] .im__lab-sub { font-size: 13px; color: var(--text-faint); font-weight: var(--weight-regular); }
+.viz[data-viz="improve"] .im__lab[data-on="1"] { color: var(--text); }
+.viz[data-viz="improve"] .im__lab[data-on="1"] .im__lab-sub { color: var(--text-muted); }
+.viz[data-viz="improve"] .im__lab[data-cur="1"] { border-left-color: var(--accent); }
+.reduced-motion .viz[data-viz="improve"] .im__lab { transition: none; }
+.viz[data-viz="improve"] .im__rolab { display: flex; align-items: center; padding: 0 var(--space-100) 0 var(--space-100); border-left: 4px solid transparent; font-size: 14.5px; font-weight: var(--weight-semibold); line-height: 1.25; color: var(--text); }
+.viz[data-viz="improve"] .im__axlab { display: flex; align-items: flex-start; padding: 6px var(--space-100) 0; font-size: 13px; line-height: 1.2; }
+
+/* ---------- Plot ---------- */
+.viz[data-viz="improve"] .im__plot {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  background: var(--surface-2);
+  border: var(--border) solid var(--stroke-1);
+  min-height: 0;
+}
+.viz[data-viz="improve"] .im__axisbox { position: absolute; inset: 0 var(--im-pad, 18px) 0 0; pointer-events: none; }
+.viz[data-viz="improve"] .im__gl { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 100%); border-left: 2px dotted var(--stroke-2); transform: translateX(-1px); pointer-events: none; }
+.viz[data-viz="improve"] .im__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 0;
+  border-bottom: 2px dotted var(--stroke-2);
+}
+.viz[data-viz="improve"] .im__row:last-of-type { border-bottom: 0; }
+.viz[data-viz="improve"] .im__ilab { display: none; }
+.viz[data-viz="improve"] .im__trk { position: relative; display: block; flex: 1 1 auto; min-width: 0; margin-right: var(--im-pad, 18px); }
+.viz[data-viz="improve"] .im__slot { position: absolute; inset: 0; border: 2px dotted var(--stroke-2); background: var(--surface-1); }
+.viz[data-viz="improve"] .im__row[data-on="1"] .im__slot { display: none; }
+.viz[data-viz="improve"] .im__row[data-on="0"] .kv-bar { visibility: hidden; }
+.viz[data-viz="improve"] .im__row .kv-bar__val { z-index: 3; padding: 1px 4px; margin-left: -4px; background: var(--surface-2); }
+.viz[data-viz="improve"] .im__row[data-cur="1"] .kv-bar__val { background: var(--surface-1); outline: 2px solid var(--stroke-1); }
+
+/* Notes inside the end of a bar; their opacity follows the bar's own value */
+.viz[data-viz="improve"] .im__note {
+  position: absolute;
+  top: 50%;
+  right: calc((1 - var(--kv-p)) * 100% + 8px);
+  transform: translateY(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  opacity: clamp(0, calc((var(--kv-p) - var(--im-t, 0.5)) * 40), 1);
+  pointer-events: none;
+}
+.viz[data-viz="improve"] .im__note--tag { font-family: var(--font-micro); font-size: 12px; text-transform: uppercase; letter-spacing: var(--tracking-micro); font-weight: var(--weight-regular); }
+.viz[data-viz="improve"] .im__note--danger { color: var(--danger); }
+.viz[data-viz="improve"][data-narrow="1"] .im__long { display: none; }
+.viz[data-viz="improve"][data-narrow="1"] .im__short { display: inline; }
+.viz[data-viz="improve"] .im__note--danger .kv-sprite { color: var(--danger); width: 14px; height: 14px; }
+.viz[data-viz="improve"] .im__note-ic { display: inline-flex; line-height: 0; }
+.viz[data-viz="improve"] .im__note--fix { color: var(--fix); }
+.viz[data-viz="improve"] .im__short { display: none; }
+
+/* ---------- Rule line (the flag points left, pole at its right edge) ---------- */
+.viz[data-viz="improve"] .im__plot .kv-rule__line { clip-path: inset(0 0 calc((1 - var(--im-drop, 0)) * 100%) 0); }
+.viz[data-viz="improve"] .im__rule.kv-rule--v.kv-rule--top .kv-rule__label {
+  left: auto;
+  right: -2px;
+  bottom: calc(100% + 2px);
+  margin-bottom: 3px;
+  padding: 3px 9px 3px 15px;
+  font-size: 13px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
+}
+.viz[data-viz="improve"] .im__rule .kv-rule__label .kv-num { font-size: 15px; }
+
+/* ---------- Whole-answer readout: two labelled bars, labels to the left (never over a bar) ---------- */
+.viz[data-viz="improve"] .im__ro {
+  --kv-bar-h: 16px;
+  --kv-bar-font: 15px;
+  position: relative;
+  display: grid;
+  grid-template-rows: 16px 22px 22px;
+  min-height: 0;
+}
+.viz[data-viz="improve"] .im__roslot { position: absolute; inset: 16px 0 0; border: 2px dotted var(--stroke-2); }
+.viz[data-viz="improve"] .im__ro[data-on="1"] .im__roslot { display: none; }
+.viz[data-viz="improve"] .im__ro[data-on="0"] .im__rorow { visibility: hidden; }
+.viz[data-viz="improve"] .im__rorow { grid-row: auto; position: relative; display: flex; align-items: center; min-width: 0; }
+.viz[data-viz="improve"] .im__ro .im__rorow:nth-of-type(1) { grid-row: 2; }
+.viz[data-viz="improve"] .im__ro .im__rorow:nth-of-type(2) { grid-row: 3; }
+.viz[data-viz="improve"] .im__rotrk { position: relative; display: block; flex: 1 1 auto; min-width: 0; }
+.viz[data-viz="improve"] .im__rorow .kv-bar { width: 100%; }
+.viz[data-viz="improve"] .im__rolab-g { display: none; }
+/* label column cell: heading + the two labels, rows aligned with the bars */
+.viz[data-viz="improve"] .im__rolab { display: grid; grid-template-rows: 16px 22px 22px; align-items: center; padding: 0 var(--space-75); border-left: 4px solid transparent; color: var(--text); }
+.viz[data-viz="improve"] .im__rolab-h { font-size: 13.5px; font-weight: var(--weight-bold); line-height: 16px; }
+.viz[data-viz="improve"] .im__rolab-i { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.1; font-weight: var(--weight-semibold); white-space: nowrap; }
+.viz[data-viz="improve"] .im__rolab-sw { flex: none; width: 14px; height: 14px; border: var(--border) solid var(--stroke-1); }
+.viz[data-viz="improve"] .im__rolab-sw--fix { background: var(--fix); }
+.viz[data-viz="improve"] .im__rolab-sw--rule { background: var(--surface-1); border-style: dashed; }
+.viz[data-viz="improve"] .im__rorow .kv-bar__val { font-size: var(--kv-bar-font); }
+.viz[data-viz="improve"] .im__ro .kv-bar__val { background: var(--surface-1); padding: 0 4px; margin-left: -4px; }
+
+/* ---------- Axis ticks ---------- */
+.viz[data-viz="improve"] .im__axis { position: relative; margin: 0 calc(var(--im-pad, 18px) + 2px) 0 2px; }
+.viz[data-viz="improve"] .im__tick {
+  position: absolute;
+  top: 6px;
+  left: calc(var(--p) * 100%);
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Flow (phones): groups stacked, rows labelled above their bars
+   ========================================================================== */
+.viz[data-viz="improve"][data-mode="flow"] .im {
+  --im-title: 20px;
+  --im-flag: 0px;
+  --im-ro: 30px;
+  --im-axis: 0px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  row-gap: 4px;
+  column-gap: 0;
+}
+.viz[data-viz="improve"][data-mode="flow"] .im__labcol { display: none; }
+.viz[data-viz="improve"][data-mode="flow"] .im__grp--rarp { --im-axis: 18px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__t-name { font-size: var(--text-lg); }
+.viz[data-viz="improve"][data-mode="flow"] .im__rulekey { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 12.5px; line-height: 1; color: var(--text); white-space: nowrap; }
+.viz[data-viz="improve"][data-mode="flow"] .im__rulekey-line { width: 18px; border-top: 2px dashed var(--text); }
+.viz[data-viz="improve"][data-mode="flow"] .im__rulekey .kv-num { font-size: 13.5px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__rule .kv-rule__label { display: none; }
+.viz[data-viz="improve"][data-mode="flow"] .im__row { display: grid; grid-template-rows: auto auto; align-content: space-between; row-gap: 0; padding: 1px 8px 1px 0; }
+.viz[data-viz="improve"][data-mode="flow"] .im__ilab { display: block; padding: 0 0 0 8px; font-size: 12px; line-height: 1; font-weight: var(--weight-semibold); color: var(--text-faint); }
+.viz[data-viz="improve"][data-mode="flow"] .im__row[data-on="1"] .im__ilab { color: var(--text); }
+.viz[data-viz="improve"][data-mode="flow"] .im { --im-pad: 52px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__note { right: calc((1 - var(--kv-p)) * 100% + 4px); font-size: 12px; padding: 1px 5px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__note--tag { font-size: 12px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__long { display: none; }
+.viz[data-viz="improve"][data-mode="flow"] .im__short { display: inline; }
+.viz[data-viz="improve"][data-mode="flow"] .im__ro { --kv-bar-h: 11px; --kv-bar-font: 13px; grid-template-rows: 1fr 1fr; row-gap: 3px; padding: 3px 0 0; }
+.viz[data-viz="improve"][data-mode="flow"] .im__ro .im__rorow:nth-of-type(n) { grid-row: auto; }
+.viz[data-viz="improve"][data-mode="flow"] .im__rolab-g { display: block; flex: none; width: 126px; padding-left: 8px; font-size: 12px; line-height: 1; font-weight: var(--weight-semibold); color: var(--text); white-space: nowrap; }
+.viz[data-viz="improve"][data-mode="flow"] .im__roslot { inset: 3px 0 0; }
+.viz[data-viz="improve"][data-mode="flow"] .im__ro .kv-bar { margin-left: 0; }
+.viz[data-viz="improve"][data-mode="flow"] .im__rorow { margin-right: 52px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__rotag { font-size: 12px; left: 6px; }
+
+.viz[data-viz="improve"][data-mode="flow"] .im__tick { font-size: 12.5px; top: 5px; }
+
+/* Flow header band: model + current strategy at the left, its picture at the right */
+.viz[data-viz="improve"] .im__band { display: none; }
+.viz[data-viz="improve"][data-mode="flow"] .im__band { display: flex; align-items: center; justify-content: space-between; gap: var(--space-100); min-height: 64px; padding-bottom: 1px; border-bottom: var(--dotted); }
+.viz[data-viz="improve"] .im__band-l { display: grid; gap: 4px; min-width: 0; flex: 1 1 0; align-content: center; }
+.viz[data-viz="improve"] .im__band-k { display: flex; align-items: center; gap: var(--space-75); font-size: 12.5px; line-height: 1.2; font-weight: var(--weight-semibold); color: var(--text-muted); }
+.viz[data-viz="improve"] .im__band-t { display: grid; font-size: 14px; line-height: 1.25; color: var(--text); min-height: 2.5em; align-content: start; }
+.viz[data-viz="improve"] .im__band-i { grid-area: 1 / 1; opacity: 0; transition: opacity 240ms steps(3); }
+.viz[data-viz="improve"] .im__band-i[data-cur="1"] { opacity: 1; }
+.reduced-motion .viz[data-viz="improve"] .im__band-i { transition: none; }
+.viz[data-viz="improve"] .im__band-m { font-weight: var(--weight-bold); }
+.viz[data-viz="improve"] .im__band-s { color: var(--text-muted); margin-left: 4px; font-size: 12.5px; }
+.viz[data-viz="improve"] .im__band-p { position: relative; flex: none; width: 64px; height: 64px; }
+.viz[data-viz="improve"] .im__band-p .im__pic { position: absolute; inset: 0; opacity: 0; transition: opacity 240ms steps(3); }
+.viz[data-viz="improve"] .im__band-p .im__pic[data-cur="1"] { opacity: 1; }
+.reduced-motion .viz[data-viz="improve"] .im__band-p .im__pic { transition: none; }
+.viz[data-viz="improve"] .im__rorow { margin-right: var(--im-pad, 30px); }
+
+/* Short phones: the picture band would squeeze the rows, so it steps aside */
+.viz[data-viz="improve"][data-compact="1"] .im { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--space-75); }
+.viz[data-viz="improve"][data-mode="flow"][data-compact="1"] .im__band { display: none; }
+.viz[data-viz="improve"][data-mode="flow"] .im__grp--lc .im__axis { display: none; }
+.viz[data-viz="improve"][data-mode="flow"] .im__ilab { position: relative; z-index: 3; justify-self: start; margin-left: 5px; padding: 0 3px; background: var(--surface-2); }
+
+[data-theme="dark"] .viz[data-viz="improve"] .kv-art--plate-auto { padding: 4px; }
+
+/* phones: keep plates and values within the gap between a label and its bar */
+.viz[data-viz="improve"][data-mode="flow"] .im__row .kv-bar__val { font-size: 12.5px; padding: 0 3px; }
+.viz[data-viz="improve"][data-mode="flow"] .im__note { padding: 0 4px; line-height: 1; }
+
+/* ---------- Deck: sizes follow one unit F, taken from the stage (14.5px at the 1280 stage) ---------- */
+.is-deck .viz[data-viz="improve"] .im {
+  --im-f: max(14.5px, calc(var(--kv-fs) * 1.03));
+  --im-label: calc(var(--im-f) * 18.07);
+  --im-pad: calc(var(--im-f) * 2.07);
+  --im-title: calc(var(--im-f) * 1.66);
+  --im-flag: calc(var(--im-f) * 2.48);
+  --im-ro: calc(var(--im-f) * 4.14);
+  --im-axis: calc(var(--im-f) * 1.52);
+}
+.is-deck .viz[data-viz="improve"] .im__t-name { font-size: max(var(--text-xl), calc(var(--im-f) * 1.55)); }
+.is-deck .viz[data-viz="improve"] .im__model { font-size: calc(var(--im-f) * 0.97); }
+.is-deck .viz[data-viz="improve"] .im__sw, .is-deck .viz[data-viz="improve"] .im__rolab-sw { width: calc(var(--im-f) * 0.97); height: calc(var(--im-f) * 0.97); }
+.is-deck .viz[data-viz="improve"] .im__lab, .is-deck .viz[data-viz="improve"] .im__rolab { font-size: var(--im-f); }
+.is-deck .viz[data-viz="improve"] .im__lab-sub, .is-deck .viz[data-viz="improve"] .im__axlab, .is-deck .viz[data-viz="improve"] .im__tick, .is-deck .viz[data-viz="improve"] .im__note, .is-deck .viz[data-viz="improve"] .im__rule.kv-rule--v.kv-rule--top .kv-rule__label { font-size: calc(var(--im-f) * 0.9); }
+.is-deck .viz[data-viz="improve"] .im__note--tag { font-size: max(12px, calc(var(--im-f) * 0.83)); }
+.is-deck .viz[data-viz="improve"] .im__note--danger .kv-sprite { width: calc(var(--im-f) * 0.97); height: calc(var(--im-f) * 0.97); }
+.is-deck .viz[data-viz="improve"] .im__rule .kv-rule__label .kv-num { font-size: calc(var(--im-f) * 1.03); }
+.is-deck .viz[data-viz="improve"] .im__ro { --kv-bar-h: calc(var(--im-f) * 1.1); --kv-bar-font: calc(var(--im-f) * 1.03); grid-template-rows: calc(var(--im-f) * 1.1) calc(var(--im-f) * 1.52) calc(var(--im-f) * 1.52); }
+.is-deck .viz[data-viz="improve"] .im__roslot { inset: calc(var(--im-f) * 1.1) 0 0; }
+.is-deck .viz[data-viz="improve"] .im__rolab { grid-template-rows: calc(var(--im-f) * 1.1) calc(var(--im-f) * 1.52) calc(var(--im-f) * 1.52); }
+.is-deck .viz[data-viz="improve"] .im__rolab-h { font-size: calc(var(--im-f) * 0.93); line-height: calc(var(--im-f) * 1.1); }
+.is-deck .viz[data-viz="improve"] .im__rolab-i { font-size: calc(var(--im-f) * 0.9); }

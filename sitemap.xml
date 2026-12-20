@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- STABench project page: English and Chinese versions of one URL. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://vios-s.github.io/STABench/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vios-s.github.io/STABench/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vios-s.github.io/STABench/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vios-s.github.io/STABench/"/>
+  </url>
+  <url>
+    <loc>https://vios-s.github.io/STABench/?lang=zh</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vios-s.github.io/STABench/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://vios-s.github.io/STABench/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vios-s.github.io/STABench/"/>
+  </url>
+</urlset>

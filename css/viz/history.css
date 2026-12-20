@@ -1,0 +1,160 @@
+/* css/viz/history.css: Figures 4 and 5. Namespaced; tokens only. */
+.viz[data-viz="history"] .hi { position: absolute; inset: 0; container-type: size; }
+.viz[data-viz="history"] .hi__scene {
+  --hi-art: 72px; --hi-vid: 96px;
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-evenly;
+  gap: var(--space-100);
+  padding: var(--space-50) var(--space-25);
+}
+.viz[data-viz="history"] .hi__lane { display: grid; gap: var(--space-75); min-width: 0; }
+.viz[data-viz="history"] .hi__lhead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-100); min-width: 0; }
+.viz[data-viz="history"] .hi__lname { display: inline-flex; align-items: baseline; gap: var(--space-75); font-weight: var(--weight-bold); font-size: 17px; color: var(--text); }
+.viz[data-viz="history"] .hi__lc { font-family: var(--font-micro); font-size: 12px; letter-spacing: var(--tracking-micro); color: var(--text-muted); border: var(--border) solid var(--stroke-1); padding: 0 5px; line-height: 1.5; background: var(--surface-2); }
+.viz[data-viz="history"] .hi__note { margin: 0; font-size: 14px; line-height: 1.35; color: var(--text-muted); }
+.viz[data-viz="history"] .hi__model { display: flex; align-items: center; justify-content: space-between; gap: var(--space-100); flex-wrap: wrap; }
+.viz[data-viz="history"] .hi__model .kv-swatch { font-size: 15px; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="history"] .hi__unit { font-size: 13px; color: var(--text-muted); }
+.viz[data-viz="history"] .hi__model--end { justify-content: flex-end; }
+
+/* scene 0: the 4 logged steps, the open question, two strips */
+.viz[data-viz="history"] .hi__tl-row { display: flex; align-items: center; gap: var(--space-200); }
+.viz[data-viz="history"] .hi__pic { display: grid; justify-items: center; gap: 4px; }
+.viz[data-viz="history"] .hi__pic-l { font-size: 13px; font-weight: var(--weight-semibold); color: var(--text); line-height: 1.2; text-align: center; }
+.viz[data-viz="history"] .hi__key { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-muted); font-weight: var(--weight-medium); }
+.viz[data-viz="history"] .hi__key-box { width: 14px; height: 14px; border: var(--border) solid var(--stroke-1); background: var(--accent); }
+.viz[data-viz="history"] .hi__strip { position: relative; height: 60px; border: var(--border) dashed var(--stroke-1); background: var(--surface-2); }
+.viz[data-viz="history"] .hi__strip-bar { --kv-bar-h: 100%; position: absolute; inset: 0; }
+.viz[data-viz="history"] .hi__strip-bar .kv-bar__fill { outline-offset: -2px; }
+.viz[data-viz="history"] .hi__strip-bar .kv-bar__val { font-size: 26px; right: auto; left: 0; transform: translate(calc(var(--kv-p) * 100cqw - 100% - 6px), -50%); padding: 3px 6px; opacity: clamp(0, calc((var(--kv-p) - 0.3) * 20), 1); }
+.viz[data-viz="history"] .hi__new { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 14px; font-weight: var(--weight-semibold); color: var(--text-muted); }
+
+/* rows with a bar */
+.viz[data-viz="history"] .hi__row { display: grid; gap: 3px; min-width: 0; }
+.viz[data-viz="history"] .hi__rlabel { display: flex; align-items: center; gap: var(--space-50); min-height: 20px; font-size: 14px; line-height: 1.25; color: var(--text-muted); font-weight: var(--weight-medium); }
+.viz[data-viz="history"] .hi__rlabel--live { position: relative; height: 24px; min-height: 24px; color: var(--text); font-weight: var(--weight-semibold); }
+.viz[data-viz="history"] .hi__tickico { display: inline-flex; color: var(--ok); }
+.viz[data-viz="history"] .hi__track { position: relative; --kv-bar-h: 26px; }
+.viz[data-viz="history"] .hi__track .kv-bar { --kv-bar-font: 17px; }
+.viz[data-viz="history"] .hi__track .kv-bar__fill { outline-offset: -2px; }
+.viz[data-viz="history"] .hi__track:has(> .hi__pin) { margin-bottom: 40px; }
+
+/* the best any model does: a tick under the bar at its value, label from there */
+.viz[data-viz="history"] .hi__pin { position: absolute; left: 0; top: 100%; margin-left: var(--hi-x); padding-top: 8px; max-width: calc(100% - var(--hi-x)); }
+.viz[data-viz="history"] .hi__pin-tick { position: absolute; left: -2px; top: 0; width: 2px; height: 8px; background: var(--stroke-1); }
+.viz[data-viz="history"] .hi__pin-tick::before { content: ""; position: absolute; left: -4px; top: -1px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 6px solid var(--stroke-1); }
+.viz[data-viz="history"] .hi__pin-text { display: block; margin-left: 6px; font-size: 13px; line-height: 1.25; color: var(--text-muted); }
+.viz[data-viz="history"] .hi__pin-text b { font-family: var(--font-num); font-size: 15px; color: var(--text); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; }
+
+/* scene 2: the two inputs and the two shared bar slots */
+.viz[data-viz="history"] .hi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-100); }
+.viz[data-viz="history"] .hi__idn { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.viz[data-viz="history"] .hi__who .kv-swatch { font-size: 14px; font-weight: var(--weight-semibold); color: var(--text); }
+.viz[data-viz="history"] .hi__inputs { display: flex; gap: var(--space-100); align-items: flex-start; flex: none; }
+.viz[data-viz="history"] .hi__slot { display: grid; justify-items: center; gap: 4px; }
+.viz[data-viz="history"] .hi__slot-l { font-size: 12.5px; line-height: 1.2; font-weight: var(--weight-semibold); color: var(--text); text-align: center; white-space: nowrap; }
+.viz[data-viz="history"] .hi__slot[data-off="true"] .hi__slot-l { color: var(--text-muted); }
+.viz[data-viz="history"] .hi__slotbox { position: relative; display: block; width: var(--hi-art); height: var(--hi-art); }
+.viz[data-viz="history"] .hi__slotbox--wide { width: var(--hi-vid); }
+.viz[data-viz="history"] .hi__slotpic { position: absolute; inset: 0; display: grid; place-items: center; }
+.viz[data-viz="history"] .hi__empty { position: absolute; inset: 0; display: grid; place-items: center; border: var(--border) dashed var(--stroke-1); background: var(--surface-2); font-size: 13px; font-weight: var(--weight-semibold); color: var(--text-muted); text-align: center; opacity: 0; }
+.viz[data-viz="history"] .hi__live-l { min-width: 0; display: grid; }
+.viz[data-viz="history"] .hi__live-l > * { grid-area: 1 / 1; white-space: nowrap; }
+.viz[data-viz="history"] .hi__delta { position: absolute; right: 0; top: 0; box-sizing: border-box; height: 24px; min-width: 132px; justify-content: center; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 6px; border: var(--border) solid var(--stroke-1); background: var(--surface-1); font-size: 13px; line-height: 1; white-space: nowrap; }
+.viz[data-viz="history"] .hi__dv { font-family: var(--font-num); font-weight: var(--weight-bold); font-size: 14px; font-variant-numeric: tabular-nums; }
+.viz[data-viz="history"] .hi__dw { font-weight: var(--weight-semibold); }
+.viz[data-viz="history"] .hi__tri { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; }
+.viz[data-viz="history"] .hi__delta[data-dir="down"] { color: var(--danger); box-shadow: 3px 3px 0 var(--danger); }
+.viz[data-viz="history"] .hi__delta[data-dir="down"] .hi__tri { border-top: 8px solid var(--danger); }
+.viz[data-viz="history"] .hi__delta[data-dir="up"] { color: var(--ok); box-shadow: 3px 3px 0 var(--ok); }
+.viz[data-viz="history"] .hi__delta[data-dir="up"] .hi__tri { border-bottom: 8px solid var(--ok); }
+.viz[data-viz="history"] .kv-bar--accent .kv-bar__val { color: var(--text); }
+
+
+/* ---------- stage-sized layout (desktop and tablet stages): units from the stage ---------- */
+@container (min-width: 421px) {
+  .viz[data-viz="history"] .hi__scene {
+    --hi-art: max(72px, calc(var(--kv-u) * 15));
+    --hi-vid: calc(var(--hi-art) * 1.4);
+    display: grid; align-content: stretch; justify-content: stretch;
+    gap: calc(var(--kv-u) * 2.6);
+    padding: calc(var(--kv-u) * 1.4) calc(var(--kv-u) * 1);
+  }
+  .viz[data-viz="history"] .hi__scene--0 { --hi-art: max(72px, calc(var(--kv-u) * 21)); grid-template-rows: minmax(0, 1.25fr) auto repeat(2, minmax(0, 1fr)); }
+  .viz[data-viz="history"] .hi__scene--1 { grid-template-rows: auto repeat(2, minmax(0, 1fr)); }
+  .viz[data-viz="history"] .hi__scene--2 { grid-template-rows: auto repeat(2, minmax(0, 1fr)); gap: calc(var(--kv-u) * 3.2); }
+  .viz[data-viz="history"] .hi__lane { grid-template-rows: auto minmax(0, 1fr); gap: calc(var(--kv-u) * 1.3); align-content: stretch; }
+  .viz[data-viz="history"] .hi__scene--1 .hi__lane { grid-template-rows: auto repeat(2, minmax(0, 1fr)); }
+  .viz[data-viz="history"] .hi__lane--abl { grid-template-rows: auto repeat(2, minmax(0, 1fr)); gap: calc(var(--kv-u) * 0.5); }
+  .viz[data-viz="history"] .hi__lane--abl + .hi__lane--abl { border-top: var(--border) dashed var(--stroke-1); padding-top: calc(var(--kv-u) * 1.6); margin-top: calc(var(--kv-u) * -1.6); }
+  .viz[data-viz="history"] .hi__lname { font-size: var(--kv-fs-lg); gap: calc(var(--kv-u) * 1.6); }
+  .viz[data-viz="history"] .hi__lc { font-size: max(12px, var(--kv-fs-sm)); }
+  .viz[data-viz="history"] .hi__note { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__model .kv-swatch { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__unit { font-size: var(--kv-fs-sm); }
+  .viz[data-viz="history"] .hi__who .kv-swatch { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__tl-row { height: 100%; justify-content: center; gap: calc(var(--kv-u) * 6); }
+  .viz[data-viz="history"] .hi__tl { display: grid; align-items: center; min-height: 0; }
+  .viz[data-viz="history"] .hi__pic { gap: calc(var(--kv-u) * 1.2); }
+  .viz[data-viz="history"] .hi__pic-l { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__tl .kv-harrow { --kv-len: calc(var(--kv-u) * 9) !important; }
+  .viz[data-viz="history"] .hi__key { font-size: var(--kv-fs-sm); }
+  .viz[data-viz="history"] .hi__key-box { width: var(--kv-fs-sm); height: var(--kv-fs-sm); }
+  .viz[data-viz="history"] .hi__strip { height: auto; min-height: 0; }
+  .viz[data-viz="history"] .hi__strip-bar .kv-bar__val { font-size: calc(var(--kv-u) * 10); padding: 2px calc(var(--kv-u) * 1.4); }
+  .viz[data-viz="history"] .hi__new { font-size: var(--kv-fs-lg); right: calc(var(--kv-u) * 2.4); }
+  .viz[data-viz="history"] .hi__row { align-content: center; gap: calc(var(--kv-u) * 0.8); }
+  .viz[data-viz="history"] .hi__rlabel { font-size: var(--kv-fs); min-height: calc(var(--kv-fs) * 1.4); }
+  .viz[data-viz="history"] .hi__rlabel--live { height: calc(var(--kv-fs) * 1.9); min-height: calc(var(--kv-fs) * 1.9); }
+  .viz[data-viz="history"] .hi__track { --kv-bar-h: calc(var(--kv-u) * 7); }
+  .viz[data-viz="history"] .hi__scene--2 .hi__track { --kv-bar-h: calc(var(--kv-u) * 5.6); }
+  .viz[data-viz="history"] .hi__track .kv-bar { --kv-bar-font: var(--kv-fs-lg); }
+  .viz[data-viz="history"] .hi__track:has(> .hi__pin) { margin-bottom: calc(var(--kv-fs) * 2.6); }
+  .viz[data-viz="history"] .hi__pin-text { font-size: var(--kv-fs-sm); }
+  .viz[data-viz="history"] .hi__pin-text b { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__top { gap: calc(var(--kv-u) * 2); }
+  .viz[data-viz="history"] .hi__inputs { gap: calc(var(--kv-u) * 2.4); }
+  .viz[data-viz="history"] .hi__slot { gap: calc(var(--kv-u) * 0.8); }
+  .viz[data-viz="history"] .hi__slot-l { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__empty { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__delta { height: calc(var(--kv-fs) * 1.9); min-width: calc(var(--kv-fs) * 9.5); font-size: var(--kv-fs-sm); }
+  .viz[data-viz="history"] .hi__dv { font-size: var(--kv-fs); }
+}
+
+/* ---------- phones (stage narrower than 421px): fixed, tight values ---------- */
+@container (max-width: 420px) {
+  .viz[data-viz="history"] .hi__scene { gap: var(--space-75); }
+  .viz[data-viz="history"] .hi__lane { gap: 3px; }
+  .viz[data-viz="history"] .hi__track { --kv-bar-h: 20px; }
+  .viz[data-viz="history"] .hi__rlabel { min-height: 18px; }
+  .viz[data-viz="history"] .hi__scene--1 { gap: 2px; }
+  .viz[data-viz="history"] .hi__scene--1 .hi__lane { gap: 2px; }
+  .viz[data-viz="history"] .hi__model { min-height: 22px; }
+  .viz[data-viz="history"] .hi__strip { height: 52px; }
+  .viz[data-viz="history"] .hi__scene--0 { justify-content: space-between; }
+  .viz[data-viz="history"] .hi__scene { --hi-art: 64px; --hi-vid: 80px; }
+  .viz[data-viz="history"] .hi__inputs { gap: 6px; }
+  .viz[data-viz="history"] .hi__scene--2 { justify-content: flex-start; gap: 4px; }
+  .viz[data-viz="history"] .hi__scene--2 .hi__lname { font-size: 16px; gap: 6px; }
+}
+@container (max-width: 420px) and (max-height: 410px) {
+  .viz[data-viz="history"] .hi__scene--2 { gap: 2px; }
+  .viz[data-viz="history"] .hi__scene--2 .hi__track { --kv-bar-h: 18px; }
+  .viz[data-viz="history"] .hi__scene--2 .hi__rlabel { min-height: 16px; }
+  .viz[data-viz="history"] .hi__scene--2 .hi__rlabel--live { height: 22px; min-height: 22px; }
+  .viz[data-viz="history"] .hi__scene--2 .hi__delta { height: 22px; }
+  .viz[data-viz="history"] .hi__scene--2 .hi__lane { gap: 2px; }
+}
+
+/* value labels ride a transform (no layout), so a growing bar never reflows anything */
+.viz[data-viz="history"] .kv-bar { container-type: inline-size; }
+.viz[data-viz="history"] .hi__track .kv-bar__val { left: 0; transform: translate(calc(var(--kv-p) * 100cqw + var(--space-75)), -50%); }
+@container (min-width: 421px) {
+  .viz[data-viz="history"] .hi__scene--1 .hi__track { --kv-bar-h: calc(var(--kv-u) * 8.4); }
+  .viz[data-viz="history"] .hi__scene--1 .hi__lname { font-size: calc(var(--kv-fs) * 1.7); }
+  .viz[data-viz="history"] .hi__scene--1 .hi__rlabel { font-size: var(--kv-fs-lg); }
+  .viz[data-viz="history"] .hi__scene--1 .hi__pin-text { font-size: var(--kv-fs); }
+  .viz[data-viz="history"] .hi__scene--1 .hi__pin-text b { font-size: var(--kv-fs-lg); }
+  .viz[data-viz="history"] .hi__scene--1 .hi__track:has(> .hi__pin) { margin-bottom: calc(var(--kv-fs) * 3.2); }
+  .viz[data-viz="history"] .hi__scene--1 .hi__tickico svg { width: var(--kv-fs); height: var(--kv-fs); }
+}

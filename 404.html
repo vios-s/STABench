@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme-default="light" data-site="/STABench/">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | STABench</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#eef1ea">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Same theme resolution as index.html: ?theme=, stored choice, default.
+       Keep data-theme-default, data-theme-lock and the --bg values
+       (#eef1ea light, #10151b dark) in step with index.html and
+       css/tokens.css. This page is served at any depth, so its storage
+       prefix comes from data-site (the base path), which equals the
+       directory index.html derives its prefix from. */
+    (function () {
+      var d = document.documentElement, def = d.getAttribute('data-theme-default') || 'light';
+      var sp = d.getAttribute('data-site') + ':', lock = d.hasAttribute('data-theme-lock');
+      var t = lock ? null : new URLSearchParams(location.search).get('theme');
+      try { if (!lock && t !== 'light' && t !== 'dark') t = localStorage.getItem(sp + 'theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = def === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : (def === 'dark' ? 'dark' : 'light');
+      d.setAttribute('data-theme', t);
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute('content', t === 'light' ? '#eef1ea' : '#10151b');
+    })();
+  </script>
+  <!-- GitHub Pages serves this file for any missing path, at any depth, so
+       asset links must be absolute to the site root: /STABench/ is the path
+       part of the canonical URL (project site on GitHub Pages). -->
+  <link rel="icon" type="image/svg+xml" href="/STABench/assets/favicon.svg">
+  <link rel="stylesheet" href="/STABench/css/tokens.css">
+  <link rel="stylesheet" href="/STABench/css/base.css">
+  <link rel="stylesheet" href="/STABench/css/viz/kit.css">
+  <style>
+    .nf { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: var(--space-300); }
+    .nf__brand { display: inline-flex; align-items: center; gap: var(--space-100); }
+    .nf__brand .wordmark { font-size: 32px; line-height: 1; }
+    .nf__code { font-family: var(--font-pixel); font-weight: var(--weight-bold); font-size: 96px; line-height: 1; color: var(--text); }
+    .nf__actions { display: flex; flex-wrap: wrap; gap: var(--space-200); margin-top: var(--space-200); }
+  </style>
+</head>
+<body>
+  <main class="nf container">
+    <p class="nf__brand">
+      <img class="mark mark--img" src="/STABench/assets/img/px/robot-128.webp" width="40" height="40" alt="" style="width:40px;height:40px">
+      <span class="wordmark" lang="en">STABench<span class="wordmark__cursor" aria-hidden="true"></span></span>
+    </p>
+    <p class="nf__code" aria-hidden="true">404</p>
+    <p class="micro text-muted">Page not found · <span lang="zh-Hans">页面不存在</span></p>
+    <h1 class="heading-2">This page <em class="accent">does not exist</em></h1>
+    <p class="body-7 text-muted measure">STABench, the benchmark for surgical action anticipation, lives on the main page.</p>
+    <div class="nf__actions">
+      <a class="btn btn--primary button-md" href="/STABench/">Go to the main page</a>
+      <a class="btn btn--ghost button-md" href="/STABench/?lang=zh" lang="zh-Hans">前往主页（中文）</a>
+    </div>
+  </main>
+</body>
+</html>

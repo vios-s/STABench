@@ -1,0 +1,342 @@
+/* css/viz/kit.css: the shared diagram vocabulary (js/viz/kit.js).
+   Loaded on every page that shows a module (index.html, dev/harness.html).
+   Class prefix .kv-. Tokens only. Docs: docs/viz-kit.md.
+   Modules may restyle kit parts only under their own namespace
+   (.viz[data-viz="<name>"] .kv-...). */
+
+/* ---------- Sprite pixel colours (global: the nav and stepper use sprites too) ---------- */
+.kv-sprite { display: inline-block; flex: none; vertical-align: middle; image-rendering: pixelated; }
+.kv-px-ink { fill: currentColor; }
+.kv-px-w { fill: var(--surface-1); }
+.kv-px-s { fill: var(--surface-3); }
+.kv-px-a { fill: var(--accent); }
+.kv-px-o { fill: var(--ok); }
+.kv-px-d { fill: var(--danger); }
+.kv-px-f { fill: var(--flag); }
+.kv-px-x { fill: var(--fix); }
+.kv-px-ha { fill: var(--hue-a); }
+.kv-px-hb { fill: var(--hue-b); }
+.kv-px-hc { fill: var(--hue-c); }
+.kv-px-g { fill: var(--mark-faint); }
+.kv-sprite--tick { color: var(--ok); }
+.kv-sprite--cross { color: var(--danger); }
+.kv-sprite--warning { color: var(--stroke-1); }
+.kv-sprite--flag { color: var(--stroke-1); }
+
+/* ---------- Skeleton: figure() ---------- */
+.viz.kv { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-200); min-width: 0; }
+.is-deck .viz.kv { height: 100%; }
+.viz.kv:not(:has(> .kv-cap)) { grid-template-rows: minmax(0, 1fr); }
+.kv-fig { position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.kv-fig--frame {
+  margin: 0 5px 5px 0;   /* room for the 5px hard shadow inside the mount */
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: var(--shadow);
+  padding: var(--space-100) var(--space-200) var(--space-200);
+}
+.kv-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-200); min-height: 24px; margin-bottom: var(--space-100); }
+.kv-title { font-family: var(--font-pixel); font-weight: var(--weight-semibold); font-size: 18px; line-height: 1.2; color: var(--text); letter-spacing: 0; }
+:lang(zh) .kv-title { font-family: var(--font-sans); font-weight: var(--weight-bold); font-size: 16px; }
+.kv-stage {
+  position: relative; flex: 1 1 auto; min-height: 0; min-width: 0;
+  /* The stage is a size container. Units for modules (resolve against the
+     nearest container, i.e. the stage, or a module's own inset-0 container):
+       --kv-u      1% of the stage's shorter side
+       --kv-fs     body-size label: 14px on the 1280x720 stage (544 wide),
+                   ~17px on the 1920x1080 stage, clamped 12px..20px
+       --kv-fs-sm  small label: 0.857 x --kv-fs, never under 12px
+       --kv-fs-lg  big label / number: 1.43 x --kv-fs (20px .. 28px)  */
+  container-type: size;
+  --kv-u: 1cqmin;
+  --kv-fs: clamp(12px, calc(5.6px + 1.54 * min(1cqw, 1.19cqh)), 20px);
+  --kv-fs-sm: max(12px, calc(var(--kv-fs) * 0.857));
+  --kv-fs-lg: calc(var(--kv-fs) * 1.43);
+}
+.kv-stage > svg { width: 100%; height: 100%; }
+/* Deck caption: reserve one title line + two text lines, so steps do not jump */
+.kv-cap { min-height: calc(var(--leading-xs) + var(--leading-lg) + 1.5em * 2 * 0.875 + var(--space-50) * 2); }
+/* One cell for every step (writeCaption): the box takes the tallest step's
+   height, the visible caption crossfades in place, nothing else moves */
+.kv-cap--stack { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.kv-cap--stack > .viz-caption { grid-area: 1 / 1; min-width: 0; align-content: start; }
+.kv-cap--stack > .kv-cap__ghost { visibility: hidden; pointer-events: none; }
+.kv-cap__live--in { animation: kv-cap-in 200ms steps(4, end); }
+@keyframes kv-cap-in { from { opacity: 0.2; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kv-cap__live--in { animation: none; } }
+html.reduced-motion .kv-cap__live--in { animation: none; }
+/* Deck, half layout (.panel--split): the stage keeps a landscape shape,
+   height = --split-ratio (0.84) x width, instead of stretching to the panel
+   height; figure + caption sit together, centred in the column. If the panel
+   is too short the figure shrinks (max-height) rather than overflowing. */
+.is-deck .panel--split .viz.kv { container-type: inline-size; grid-template-rows: minmax(0, auto) auto; align-content: center; }
+.is-deck .panel--split .viz.kv > .kv-fig {
+  --kv-chrome-x: 41px;   /* 5px shadow margin + 2 x 2px border + 2 x 16px padding */
+  --kv-chrome-y: 32px;   /* 2 x 2px border + 12px + 16px padding */
+  --kv-head-h: 0px;
+  height: calc((100cqw - var(--kv-chrome-x)) * var(--split-ratio, 0.84) + var(--kv-chrome-y) + var(--kv-head-h));
+  max-height: calc(100% - 5px);   /* the 5px shadow margin stays inside the row */
+}
+.is-deck .panel--split .viz.kv > .kv-fig:has(> .kv-head) { --kv-head-h: 36px; }
+.is-deck .panel--split .viz.kv > .kv-fig:not(.kv-fig--frame) { --kv-chrome-x: 0px; --kv-chrome-y: 0px; }
+/* Flow: the figure keeps ONE height at every step and in both languages */
+html:not(.is-deck) .viz.kv { display: block; height: auto; }
+html:not(.is-deck) .viz.kv .kv-fig { height: var(--kv-flow-h, max(300px, min(460px, 56svh))); margin-bottom: calc(var(--space-200) + 5px); }
+/* The hero mount has its own flow height (css/base.css): the figure fills it */
+html:not(.is-deck) .panel--hero .viz.kv .kv-fig { height: calc(100% - 5px); margin-bottom: 5px; }
+html:not(.is-deck) .viz.kv .kv-fig--frame { padding: var(--space-75) var(--space-100) var(--space-100); }
+
+/* ---------- Card ---------- */
+.kv-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-75);
+  padding: var(--space-100);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.kv-card--flat { box-shadow: none; }
+.kv-card--quiet { background: var(--surface-2); box-shadow: var(--shadow-sm); }
+.kv-card--accent { box-shadow: 5px 5px 0 var(--accent); }
+.kv-card__label { color: var(--text-muted); font-size: 12px; }
+.kv-card__body { display: grid; gap: var(--space-75); min-width: 0; }
+
+/* ---------- Swatch (model group key) ---------- */
+.kv-swatch { display: inline-flex; align-items: center; gap: var(--space-75); color: var(--text-muted); font-size: 13px; line-height: 1.3; }
+.kv-swatch__box { flex: none; width: 14px; height: 14px; border: var(--border) solid var(--stroke-1); background: var(--surface-3); }
+.kv-swatch--a .kv-swatch__box { background: var(--hue-a); }
+.kv-swatch--b .kv-swatch__box { background: var(--hue-b); }
+.kv-swatch--c .kv-swatch__box { background: var(--hue-c); }
+.kv-swatch--rule .kv-swatch__box { background: var(--surface-1); border-style: dashed; }
+
+/* ---------- Readout: a big pixel number with a label ---------- */
+.kv-readout { display: grid; gap: 2px; justify-items: start; min-width: 0; }
+.kv-readout__value { font-family: var(--font-num); font-weight: var(--weight-bold); font-size: var(--kv-readout, 32px); line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.kv-readout__label { font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+.kv-readout--ok .kv-readout__value { color: var(--ok); }
+.kv-readout--danger .kv-readout__value { color: var(--danger); }
+.kv-readout--fix .kv-readout__value { color: var(--fix); }
+.kv-readout--accent .kv-readout__value { color: var(--accent-text); }
+
+/* ---------- Lamp ---------- */
+.kv-lamp { display: inline-flex; align-items: center; gap: var(--space-75); color: var(--text-muted); font-size: 13px; line-height: 1.3; }
+.kv-lamp__box {
+  display: grid; place-items: center;
+  width: 24px; height: 24px;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-3);
+  transition: background-color 240ms steps(3), box-shadow 240ms steps(3);
+}
+.kv-lamp__box .kv-sprite { opacity: 0; transition: opacity 240ms steps(2); color: var(--surface-1); }
+.kv-lamp[data-on="true"] { color: var(--text); }
+.kv-lamp--ok[data-on="true"] .kv-lamp__box { background: var(--ok); box-shadow: 2px 2px 0 var(--stroke-1); }
+.kv-lamp--danger[data-on="true"] .kv-lamp__box { background: var(--danger); box-shadow: 2px 2px 0 var(--stroke-1); }
+.kv-lamp[data-on="true"] .kv-lamp__box .kv-sprite { opacity: 1; }
+[data-theme="dark"] .kv-lamp__box .kv-sprite { color: var(--bg); }
+
+/* ---------- Frame tile: a REAL video frame (CholecT50), 16:9 ---------- */
+.kv-frame { position: relative; display: inline-grid; justify-items: center; gap: 2px; width: var(--kv-frame, 40px); color: var(--stroke-1); }
+.kv-frame .kv-photo { width: 100%; transition: transform 240ms steps(3), box-shadow 240ms steps(3); }
+.kv-frame[data-state="dim"] .kv-photo__img { opacity: 0.45; }
+.kv-frame[data-state="lit"] .kv-photo { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--accent); }
+.kv-frame__label { font-size: 12px; line-height: 1.2; color: var(--text-faint); }
+
+/* ---------- Photo: real frame, 2px ink frame, 16:9, never cropped to another shape ---------- */
+.kv-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-3);
+  overflow: hidden;
+  line-height: 0;
+}
+.kv-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* frame drawn inside a sprite-sized SVG (spriteMarkup('frame')) */
+.kv-sprite--photo image { image-rendering: auto; }
+
+/* ---------- Art: generated pixel-art pictures (assets/img/px) ---------- */
+.kv-art {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--kv-art, 120px);
+  max-width: 100%;
+  aspect-ratio: var(--kv-art-ratio, 1 / 1);
+  line-height: 0;
+  vertical-align: middle;
+}
+.kv-art__img { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Plate: the pictures have navy outlines, so in the dark theme they sit on a
+   light sage plate (--art-plate); in light the plate is transparent */
+.kv-art--plate-auto, .kv-art--plate-always { background: var(--art-plate); }
+.kv-art--plate-always { background: var(--art-plate-always, var(--surface-1)); }
+[data-theme="dark"] .kv-art--plate-always { background: var(--art-plate); }
+/* Plate padding = 6% of the picture's OWN width. A bare 6% would resolve
+   against the parent's width (huge in a wide flex/grid row), so it is taken
+   from --kv-art (the size art() was given; a % or container unit there
+   resolves the same way as the width does), capped at 6% of the parent for
+   the case where max-width: 100% has shrunk the box to the parent's width.
+   The outer box stays exactly --kv-art (border-box). */
+.kv-art { --kv-art-pad: min(calc(var(--kv-art, 120px) * 0.06), 6%); }
+[data-theme="dark"] .kv-art--plate-auto, [data-theme="dark"] .kv-art--plate-always { padding: var(--kv-art-pad); box-shadow: 3px 3px 0 var(--stroke-2); }
+.kv-art--outline { border: var(--border) solid var(--stroke-1); padding: var(--kv-art-pad); }
+[data-theme="dark"] .kv-art--outline { box-shadow: none; }
+.kv-art { box-sizing: border-box; }
+
+/* ---------- Triplet chip: tool · verb · target ---------- */
+.kv-trip {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  border: var(--border) solid var(--stroke-1);
+  background: var(--surface-1);
+  box-shadow: 3px 3px 0 var(--stroke-1);
+  max-width: 100%;
+  transition: box-shadow 240ms steps(3), background-color 240ms steps(3), opacity 240ms linear;
+}
+.kv-trip__cell {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px var(--space-100) 4px;
+  border-top: 3px solid var(--kv-stripe, var(--stroke-2));
+}
+.kv-trip__cell + .kv-trip__cell { border-left: var(--border) solid var(--stroke-1); }
+.kv-trip__cell--tool { --kv-stripe: var(--hue-c); }
+.kv-trip__cell--verb { --kv-stripe: var(--hue-a); }
+.kv-trip__cell--target { --kv-stripe: var(--hue-b); }
+.kv-trip__part { font-family: var(--font-micro); font-size: 12px; line-height: 1.1; letter-spacing: var(--tracking-micro); text-transform: uppercase; color: var(--text-faint); }
+:lang(zh) .kv-trip__part { font-family: var(--font-sans); font-weight: var(--weight-semibold); letter-spacing: 0; }
+.kv-trip__word { font-size: 14px; line-height: 1.25; font-weight: var(--weight-semibold); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kv-trip--sm .kv-trip__cell { padding: 3px var(--space-75) 2px; border-top-width: 3px; }
+.kv-trip--sm .kv-trip__word { font-size: 13px; }
+.kv-trip__mark { display: none; align-items: center; padding: 0 var(--space-75) 0 var(--space-50); }
+.kv-trip__mark .kv-sprite { display: none; width: 16px; height: 16px; }
+.kv-trip[data-state="ok"] { box-shadow: 3px 3px 0 var(--ok); }
+.kv-trip[data-state="ok"] .kv-trip__mark { display: inline-flex; border-left: var(--border) solid var(--stroke-1); }
+.kv-trip[data-state="ok"] .kv-trip__tick { display: block; }
+.kv-trip[data-state="wrong"] { box-shadow: 3px 3px 0 var(--danger); }
+.kv-trip[data-state="wrong"] .kv-trip__mark { display: inline-flex; border-left: var(--border) solid var(--stroke-1); }
+.kv-trip[data-state="wrong"] .kv-trip__cross { display: block; }
+/* ghost: a slot not yet filled; dashed outline, words in --text-faint (4.5:1) */
+.kv-trip[data-state="ghost"] { border-style: dashed; box-shadow: none; background: var(--surface-2); }
+.kv-trip[data-state="ghost"] .kv-trip__cell { border-top-color: var(--stroke-2); }
+.kv-trip[data-state="ghost"] .kv-trip__word { color: var(--text-faint); font-weight: var(--weight-medium); }
+/* per-cell verdicts (markParts) */
+.kv-trip__cellmark { position: absolute; top: 2px; right: 3px; line-height: 0; }
+.kv-trip__cellmark:empty { display: none; }
+.kv-trip__cell[data-verdict] { padding-right: 20px; }
+.kv-trip__cell[data-verdict="ok"] { background: var(--surface-2); }
+.kv-trip__cell[data-verdict="wrong"] { background: var(--surface-3); }
+.kv-trip__cell[data-verdict="wrong"] .kv-trip__word { color: var(--danger); text-decoration: line-through; text-decoration-thickness: 2px; }
+.kv-trip__cell[data-verdict="ok"] .kv-trip__cellmark { color: var(--ok); }
+.kv-trip__cell[data-verdict="wrong"] .kv-trip__cellmark { color: var(--danger); }
+/* a set of chips: braces drawn by .kv-set */
+.kv-set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-100); padding: var(--space-75) var(--space-100); border: var(--border) dashed var(--stroke-1); }
+.kv-set__brace { font-family: var(--font-pixel); font-weight: var(--weight-bold); font-size: 22px; color: var(--text-faint); }
+
+/* ---------- Bar: one progress value drives fill and value ---------- */
+.kv-bar { --kv-p: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; position: relative; min-width: 0; height: var(--kv-bar-h, 20px); }
+.kv-bar__track { position: relative; display: block; height: 100%; }
+.kv-bar__fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: calc(var(--kv-p) * 100%);
+  min-width: 0;
+  background: var(--kv-fill, var(--surface-3));
+  outline: var(--border) solid var(--stroke-1);
+  outline-offset: -2px;
+}
+.kv-bar[style*="--kv-p: 0.00000"] .kv-bar__fill { outline-color: transparent; }
+.kv-bar__val {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--kv-p) * 100% + var(--space-75));
+  transform: translateY(-50%);
+  font-family: var(--font-num);
+  font-weight: var(--weight-bold);
+  font-size: var(--kv-bar-font, 15px);
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* Value inside the end of the bar (for bars that reach the right edge) */
+.kv-bar--inside .kv-bar__val { left: auto; right: calc((1 - var(--kv-p)) * 100% + var(--space-75)); color: var(--text); padding: 0 4px; background: var(--surface-1); outline: 2px solid var(--stroke-1); }
+.kv-bar--accent { --kv-fill: var(--accent); }
+.kv-bar--a { --kv-fill: var(--hue-a); }
+.kv-bar--b { --kv-fill: var(--hue-b); }
+.kv-bar--c { --kv-fill: var(--hue-c); }
+.kv-bar--ok { --kv-fill: var(--ok); }
+.kv-bar--danger { --kv-fill: var(--danger); }
+.kv-bar--flag { --kv-fill: var(--flag); }
+.kv-bar--fix { --kv-fill: var(--fix); }
+.kv-bar--ghost { --kv-fill: var(--surface-1); }
+.kv-bar--ghost .kv-bar__fill { outline-style: dashed; }
+.kv-bar--danger .kv-bar__val { color: var(--danger); }
+.kv-bar--fix .kv-bar__val { color: var(--fix); }
+.kv-bar--ok .kv-bar__val { color: var(--ok); }
+
+/* ---------- Rule line: dashed ink + flag-shaped label ---------- */
+.kv-rule { --kv-p: 0; position: absolute; pointer-events: none; z-index: 2; transition: opacity 300ms linear; }
+.kv-rule[data-hidden="true"] { opacity: 0; }
+.kv-rule--v { top: 0; bottom: 0; left: calc(var(--kv-p) * 100%); width: 0; }
+.kv-rule--v .kv-rule__line { position: absolute; top: 0; bottom: 0; left: -1px; border-left: 2px dashed var(--text); }
+.kv-rule--h { left: 0; right: 0; top: calc((1 - var(--kv-p)) * 100%); height: 0; }
+.kv-rule--h .kv-rule__line { position: absolute; left: 0; right: 0; top: -1px; border-top: 2px dashed var(--text); }
+.kv-rule__label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  padding: 2px 14px 2px var(--space-75);
+  border: var(--border) solid var(--stroke-1);
+  background: var(--flag);
+  color: var(--on-flag);
+  font-size: 12.5px;
+  line-height: 1.3;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  /* pennant: a notch cut into the right end */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+}
+.kv-rule__label b, .kv-rule__label .kv-num { font-family: var(--font-num); font-weight: var(--weight-bold); font-size: 14px; font-variant-numeric: tabular-nums; }
+.kv-rule--v.kv-rule--top .kv-rule__label { bottom: 100%; left: -2px; margin-bottom: 4px; }
+.kv-rule--v.kv-rule--bottom .kv-rule__label { top: 100%; left: -2px; margin-top: 4px; }
+.kv-rule--v.kv-rule--left .kv-rule__label { top: 0; right: 4px; }
+.kv-rule--h .kv-rule__label { right: 0; bottom: 4px; }
+
+/* ---------- Arrows (SVG): 2px straight, square pixel head ---------- */
+.kv-arrow__line { stroke: var(--kv-arrow, var(--text)); stroke-linecap: butt; fill: none; }
+.kv-arrow__head rect { fill: var(--kv-arrow, var(--text)); }
+.kv-arrow--accent { --kv-arrow: var(--accent); }
+.kv-arrow--ok { --kv-arrow: var(--ok); }
+.kv-arrow--danger { --kv-arrow: var(--danger); }
+.kv-arrow--fix { --kv-arrow: var(--fix); }
+.kv-arrow--faint { --kv-arrow: var(--mark-faint); }
+/* HTML arrow: inline, horizontal, pixel head */
+.kv-harrow { display: inline-block; position: relative; width: var(--kv-len, 32px); height: 2px; background: var(--text); vertical-align: middle; margin-right: 8px; }
+.kv-harrow::after { content: ""; position: absolute; right: -8px; top: -5px; border-left: 8px solid var(--text); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+
+/* ---------- Useful text pieces inside figures ---------- */
+.kv-num { font-family: var(--font-num); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.kv-label { font-family: var(--font-micro); font-size: 12px; line-height: 1.25; letter-spacing: var(--tracking-micro); text-transform: uppercase; color: var(--text-muted); }
+:lang(zh) .kv-label:not([lang="en"]):not(.keep-px) { font-family: var(--font-sans); font-weight: var(--weight-semibold); letter-spacing: 0.02em; }
+.kv-note { font-size: 13px; line-height: 1.4; color: var(--text-muted); }
+.kv-small { font-size: 12px; line-height: 1.35; color: var(--text-faint); }
+.kv-dotted { border-top: var(--dotted); }
+/* SVG text in figures: size from fitSvgText (never below 12px rendered) */
+.kv-svgtext { font-family: var(--font-sans); font-size: var(--kv-svg-text, 13px); fill: var(--text-muted); }
+.kv-svgtext--micro { font-family: var(--font-micro); text-transform: uppercase; letter-spacing: var(--tracking-micro); }
+.kv-svgtext--num { font-family: var(--font-num); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; fill: var(--text); }
+
+/* Reduced motion: stepped transitions off too */
+.reduced-motion .kv-trip, .reduced-motion .kv-lamp__box, .reduced-motion .kv-lamp__box .kv-sprite,
+.reduced-motion .kv-frame .kv-photo, .reduced-motion .kv-rule { transition: none; }
